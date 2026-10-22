@@ -18,9 +18,12 @@ def test_search_returns_ranked_results(engine, mode):
     assert resp.latency_ms >= 0
 
 
-def test_sanitized_document_not_matched_on_body(engine):
-    # Doc 4's body (a duplicate notice) is not indexed, so "possible" matches nothing.
-    assert all(engine.bm25.scores("possible") == 0)
+def test_duplicate_notice_not_indexed(engine):
+    # Doc 4 quotes doc 1's title in a duplicate notice; only "Thanks." should remain indexed.
+    doc4 = list(engine.doc_ids).index("4")
+    assert engine.bm25.scores("possible duplicate")[doc4] == 0
+    assert engine.bm25.scores("mount usb drive")[doc4] == 0
+    assert engine.bm25.scores("thanks")[doc4] > 0
 
 
 def test_unknown_mode(engine):

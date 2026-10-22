@@ -25,7 +25,8 @@ def _cmd_build(args) -> None:
 
     SearchEngine.build(
         Path(args.index_dir),
-        bm25_cfg=BM25Config(k1=args.k1, b=args.b, stopwords=args.stopwords, stem=args.stem),
+        bm25_cfg=BM25Config(k1=args.k1, b=args.b, stopwords=args.stopwords, stem=args.stem,
+                            split_compounds=args.split_compounds, title_weight=args.title_weight),
         dense_cfg=DenseConfig(model=args.model, revision=args.revision, max_tokens=args.max_tokens),
         hybrid_cfg=HybridConfig(rrf_k=args.rrf_k, depth=args.depth,
                                 bm25_weight=args.bm25_weight, dense_weight=args.dense_weight),
@@ -87,6 +88,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--b", type=float, default=bm.b)
     p.add_argument("--stopwords", action=argparse.BooleanOptionalAction, default=bm.stopwords)
     p.add_argument("--stem", action=argparse.BooleanOptionalAction, default=bm.stem)
+    p.add_argument("--split-compounds", action=argparse.BooleanOptionalAction, default=bm.split_compounds)
+    p.add_argument("--title-weight", type=int, default=bm.title_weight)
     p.add_argument("--model", default=de.model)
     p.add_argument("--revision", default=de.revision)
     p.add_argument("--max-tokens", type=int, default=de.max_tokens)

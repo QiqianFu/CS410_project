@@ -39,6 +39,15 @@ def test_bm25_matches_formula():
     assert index.scores("nothing here").sum() == 0
 
 
+def test_bm25_title_weight_boosts_title_matches():
+    texts = ["usb\nkill process", "process\nusb device"]
+    titles = ["usb", "process"]
+    plain = BM25Index.build(texts, BM25Config())
+    boosted = BM25Index.build(texts, BM25Config(title_weight=3), titles=titles)
+    assert plain.scores("usb")[0] == plain.scores("usb")[1]
+    assert boosted.scores("usb")[0] > boosted.scores("usb")[1]
+
+
 def test_bm25_save_load(tmp_path):
     index = BM25Index.build(["mount usb", "kill process"], BM25Config(stopwords=True))
     index.save(tmp_path)

@@ -1,4 +1,5 @@
-from linuxlens.preprocess import Tokenizer, search_text, snippet, strip_html
+from linuxlens.preprocess import (CLEAN, STRIPPED, TITLE_ONLY, Tokenizer, normalize_title, search_text,
+                                  snippet, strip_duplicate_notice, strip_html)
 
 
 def test_tokenizer_keeps_paths_and_commands():
@@ -16,14 +17,38 @@ def test_stemming_skips_non_alpha_tokens():
     assert tokens[2] == "python3.12"
 
 
-def test_duplicate_notice_is_title_only(corpus):
-    text, flagged = search_text(corpus[3])
-    assert flagged and text == "Old question"
+def test_split_compounds():
+    assert Tokenizer(split_compounds=True)("Edit /etc/fstab, run apt-get") == ["edit", "etc", "fstab", "run", "apt", "get"]
+
+
+NOTICE = "> **Possible Duplicate:**   >  How to recover a file just deleted   >  Undelete files on ext4 I ran `rm -rf` by mistake."
+KNOWN = {normalize_title("How to recover a file just deleted"), normalize_title("Undelete files on ext4")}
+
+
+def test_notice_stripped_with_all_quoted_titles():
+    assert strip_duplicate_notice(NOTICE, KNOWN) == "I ran `rm -rf` by mistake."
+
+
+def test_notice_with_unknown_title_is_undelimitable():
+    assert strip_duplicate_notice(NOTICE, {normalize_title("Undelete files on ext4")}) is None
+
+
+def test_search_text_statuses():
+    doc = {"title": "Lost files", "text": NOTICE}
+    assert search_text(doc, KNOWN) == ("Lost files\nI ran `rm -rf` by mistake.", STRIPPED)
+    assert search_text(doc) == ("Lost files", TITLE_ONLY)  # conservative pilot behaviour
+    assert search_text({"title": "t", "text": "plain body"}, KNOWN) == ("t\nplain body", CLEAN)
+
+
+def test_question_url_removed():
+    doc = {"title": "t", "text": "see https://unix.stackexchange.com/questions/1/foo for details"}
+    text, status = search_text(doc, KNOWN)
+    assert status == STRIPPED and "stackexchange" not in text and text.endswith("for details")
 
 
 def test_html_removed_from_search_text(corpus):
-    text, flagged = search_text(corpus[0])
-    assert not flagged and "<p>" not in text and text.startswith("How to mount")
+    text, status = search_text(corpus[0])
+    assert status == CLEAN and "<p>" not in text and text.startswith("How to mount")
 
 
 def test_strip_html_unescapes():

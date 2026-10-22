@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from . import config, data
 from .bm25 import BM25Index
 from .config import BM25Config, DenseConfig, HybridConfig
 from .dense import DenseIndex, Encoder, fingerprint
-from .preprocess import search_text, snippet
+from .preprocess import normalize_title, search_text, snippet
 from .ranking import reciprocal_rank_fusion, top_k
 
 
@@ -53,23 +54,29 @@ class SearchEngine:
     def build(cls, directory: Path = config.INDEX_DIR, bm25_cfg: BM25Config | None = None,
               dense_cfg: DenseConfig | None = None, hybrid_cfg: HybridConfig | None = None,
               encoder: Encoder | None = None, corpus: list[dict] | None = None,
-              log=print) -> "SearchEngine":
+              query_texts: list[str] | None = None, log=print) -> "SearchEngine":
         """Index the corpus and save everything under `directory`.
 
-        Dense embeddings are reused when the stored fingerprint matches the model
-        configuration and indexed text; otherwise they are re-encoded.
+        Duplicate notices are stripped by matching the titles they quote against every
+        known question title (corpus titles plus query texts). Dense embeddings are reused
+        when the stored fingerprint matches the model configuration and indexed text;
+        otherwise they are re-encoded.
         """
-        corpus = corpus if corpus is not None else data.load_corpus()
+        if corpus is None:
+            corpus = data.load_corpus()
+            query_texts = list(data.load_queries().values()) if query_texts is None else query_texts
+        known_titles = {normalize_title(d["title"]) for d in corpus}
+        known_titles |= {normalize_title(t) for t in query_texts or []}
         bm25_cfg = bm25_cfg or BM25Config()
         dense_cfg = dense_cfg or DenseConfig()
         hybrid_cfg = hybrid_cfg or HybridConfig()
-        texts, flags = zip(*(search_text(d) for d in corpus)) if corpus else ((), ())
+        texts, statuses = zip(*(search_text(d, known_titles) for d in corpus)) if corpus else ((), ())
         texts = list(texts)
         directory.mkdir(parents=True, exist_ok=True)
-        stats: dict = {"n_documents": len(corpus), "sanitized_title_only": int(sum(flags))}
+        stats: dict = {"n_documents": len(corpus), "duplicate_notices": dict(Counter(statuses))}
 
         start = time.perf_counter()
-        bm25 = BM25Index.build(texts, bm25_cfg)
+        bm25 = BM25Index.build(texts, bm25_cfg, titles=[d["title"] for d in corpus])
         stats["bm25_seconds"] = time.perf_counter() - start
         stats["bm25_vocab"] = len(bm25.vocab)
         bm25.save(directory)

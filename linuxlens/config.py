@@ -24,10 +24,16 @@ MODES = ("bm25", "dense", "hybrid")
 
 @dataclass
 class BM25Config:
-    k1: float = 1.2
-    b: float = 0.75
+    """Defaults chosen on dev queries only (results/bm25_tuning.json).
+
+    The October pilot used k1=1.2, b=0.75 with no stemming, splitting or title weighting.
+    """
+    k1: float = 2.0
+    b: float = 1.0
     stopwords: bool = False
-    stem: bool = False
+    stem: bool = True
+    split_compounds: bool = True
+    title_weight: int = 3  # title terms counted this many times in total
 
     def to_dict(self) -> dict:
         return asdict(self)

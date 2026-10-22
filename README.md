@@ -7,11 +7,11 @@ retrieval modes on the same corpus:
 
 | Mode | Method |
 |---|---|
-| `bm25` | Okapi BM25 over a command-aware tokenizer |
+| `bm25` | Okapi BM25 with Snowball stemming and title weighting (tuned on dev) |
 | `dense` | Pinned `all-MiniLM-L6-v2` sentence embeddings, exact inner-product search |
 | `hybrid` | Reciprocal rank fusion (RRF) of the top 100 from each branch |
 
-> Status (October 2026): core package, CLI and tests are in place. Retrieval tuning, the
+> Status (October 2026): core package, CLI, tests and BM25 tuning are done. Fusion tuning, the
 > search service/UI, holdout evaluation and full documentation are in progress.
 
 ## Quick start
@@ -37,8 +37,11 @@ project split of BEIR test, not an official BEIR dev set. All tuning uses dev on
 `linuxlens evaluate --split holdout` refuses to run without `--allow-holdout`, which is used once
 after settings are frozen.
 
-Documents whose body contains a "possible duplicate" notice or a link to another question are
-indexed by title only (351 documents), so explicit label cues are not searchable.
+**Duplicate-notice leakage.** 351 posts start with a "Possible Duplicate: > <title>" notice, and
+330 of them are relevant documents whose notice often quotes the query itself. LinuxLens strips
+these notices (and question URLs) before indexing, keeping the rest of the body; 87 notices that
+cannot be delimited fall back to title-only. Scores are therefore lower than, and not directly
+comparable with, published BEIR numbers. See `research/BM25_Tuning.md`.
 
 ## Layout
 
@@ -49,7 +52,7 @@ data/splits/    fixed dev/holdout query ids and qrels
 results/        evaluation reports written by `linuxlens evaluate --output`
 experiments/    October pilot records (reproduced exactly by the package)
 scripts/        original pilot and data-audit scripts
-research/       data audit and BGE-M3 trial notes
+research/       data audit, BM25 tuning/leakage analysis, BGE-M3 trial notes
 ```
 
 ## Tests
