@@ -1,0 +1,59 @@
+schemas dict_keys(['_id', 'title', 'text']) dict_keys(['_id', 'title', 'text']) {'query-id': '103549', 'corpus-id': '2677', 'score': '1'}
+sample {'_id': '110557', 'title': 'Force ssh to not to print warnings', 'text': 'Is there a way to avoid ssh printing warning messages like this?               "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\r",     "@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\\r",     "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\r",      Although the remote host identity has changed but I know it is fine and just want to get rid of this warning.'} {'_id': '103549', 'title': '', 'text': 'Yanked USB Key During Move'}
+{
+  "corpus_count": 47382,
+  "query_count": 1072,
+  "qrels_count": 1693,
+  "judged_queries": 1072,
+  "label_counts": {
+    "1": 1693
+  },
+  "query_corpus_id_overlap": 0,
+  "self_relevance_pairs": 0,
+  "missing_ids": 0,
+  "duplicate_corpus_ids": 0,
+  "duplicate_query_ids": 0,
+  "query_empty_title": 1072,
+  "query_empty_text": 0,
+  "empty_corpus_title": 0,
+  "empty_corpus_text": 0,
+  "same_title_corpus": 4,
+  "duplicate_full_text_extras": 0,
+  "qrel_positive_counts": {
+    "22": 1,
+    "1": 801,
+    "2": 159,
+    "3": 46,
+    "6": 9,
+    "5": 11,
+    "16": 2,
+    "7": 6,
+    "4": 25,
+    "12": 2,
+    "9": 2,
+    "21": 1,
+    "8": 5,
+    "15": 1,
+    "13": 1
+  },
+  "corpus_whitespace_words_percentiles": {
+    "min": 7.0,
+    "p50": 101.0,
+    "p90": 264.0,
+    "p95": 367.0,
+    "p99": 818.3800000000047,
+    "max": 5254.0
+  },
+  "dev_count": 214,
+  "holdout_count": 858,
+  "components": 1072,
+  "largest_component": 1,
+  "split_seed": 410,
+  "split_method": "Connected components over shared positive IDs, query-to-query positives and normalized identical query text; seeded group shuffle; ~20% dev, remainder untouched holdout; project-defined split of BEIR test, NOT official BEIR dev.",
+  "text_pattern_counts": {
+    "possible_duplicate": 334,
+    "stackexchange_question_url": 18,
+    "html_tag": 56,
+    "duplicate_word": 580
+  }
+}

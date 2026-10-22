@@ -1,0 +1,15 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "max_tokens": 256,
+  "normalization": "L2",
+  "corpus_text": "title + body; suspected duplicate notice => title only",
+  "bm25_k1": 1.2,
+  "bm25_b": 0.75,
+  "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+  "rrf_k": 60,
+  "candidate_depth_per_branch": 100,
+  "query_split": "project dev 214 only",
+  "status": "prespecified before metrics",
+  "device": "mps"
+}

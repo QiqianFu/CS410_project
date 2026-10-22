@@ -1,0 +1,19 @@
+{
+  "checks_passed": [
+    "raw SHA256 manifests",
+    "development and holdout disjoint",
+    "only development queries scored",
+    "unique candidate lists with at least 100 results",
+    "independent sklearn nDCG agreement",
+    "finite L2-normalized 47382 x 384 embeddings"
+  ],
+  "maximum_ndcg_difference": 3.885780586188048e-16,
+  "dev_hybrid_minus_dense_ndcg_mean": -0.14391073942305574,
+  "dev_paired_bootstrap_95pct_interval": [
+    -0.1901106087452897,
+    -0.09828573220376764
+  ],
+  "bootstrap_samples": 10000,
+  "seed": 410,
+  "note": "Development-only uncertainty, not held-out significance or proof of generalization."
+}

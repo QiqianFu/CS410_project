@@ -1,0 +1,17 @@
+[
+  {
+    "query_id": "101158",
+    "exact_top10_agreement": true,
+    "top100_overlap": 100
+  },
+  {
+    "query_id": "101392",
+    "exact_top10_agreement": true,
+    "top100_overlap": 100
+  },
+  {
+    "query_id": "101797",
+    "exact_top10_agreement": true,
+    "top100_overlap": 100
+  }
+]

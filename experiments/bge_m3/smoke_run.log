@@ -1,0 +1,91 @@
+Encoded 32/2316 documents
+Encoded 352/2316 documents
+Encoded 672/2316 documents
+Encoded 992/2316 documents
+Encoded 1312/2316 documents
+Encoded 1632/2316 documents
+Encoded 1952/2316 documents
+Encoded 2272/2316 documents
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14599.48it/s]
+Compared 1/214 development queries
+Compared 51/214 development queries
+Compared 101/214 development queries
+Compared 151/214 development queries
+Compared 201/214 development queries
+{
+  "config": {
+    "date": "2026-10-05",
+    "scope": "Reduced candidate pool smoke test only; not comparable to full-corpus pilot",
+    "query_count": 214,
+    "selection": "2,000 SHA256-ranked corpus documents, seed prefix 410:, union all development positives",
+    "candidate_count": 2316,
+    "judged_positive_document_count": 333,
+    "model": "bge-m3:latest",
+    "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "ollama_version": {
+      "version": "0.32.13"
+    },
+    "bge_context": 512,
+    "bge_truncate": true,
+    "bge_instruction_prefix": null,
+    "minilm_context": 256,
+    "dimension": 1024,
+    "batch_size": 32,
+    "search": "exact cosine, float32 normalized vectors",
+    "limitations": [
+      "Positive-enriched reduced pool has fewer distractors and optimistic scores.",
+      "Different model families, tokenizers, context limits and runtimes; this is not an isolated encoder ablation.",
+      "Only dense BGE output is used; no learned sparse weights or ColBERT retrieval.",
+      "No holdout scores and no full-corpus BGE index."
+    ],
+    "fingerprint": "952e24ec397b340ab04a7cda81cb869d255df2ec15e47235adcf26963c597d8a"
+  },
+  "corpus_encoding_wall_seconds_this_run": 0.03460474964231253,
+  "metrics": {
+    "minilm": {
+      "MRR@10": 0.6694184839044652,
+      "Recall@10": 0.830510124610592,
+      "Recall@100": 0.9625725715094874,
+      "nDCG@10": 0.6981520453217036,
+      "p50_ms": 7.3765418492257595,
+      "p95_ms": 9.76022039540112
+    },
+    "bge_m3": {
+      "MRR@10": 0.5408062601987835,
+      "Recall@10": 0.7332359813084112,
+      "Recall@100": 0.90708191730388,
+      "nDCG@10": 0.5710297755589296,
+      "p50_ms": 178.81312454119325,
+      "p95_ms": 183.54056449607015
+    }
+  },
+  "independent_ndcg_max_error": 2.220446049250313e-16,
+  "raw_score_tie_differences": [
+    {
+      "query_id": "44068",
+      "method": "minilm",
+      "raw_sort_ndcg": 1.0,
+      "id_tiebreak_ndcg": 0.6309297535714575,
+      "top_scores": [
+        0.5356981754302979,
+        0.5356981754302979,
+        0.533272385597229,
+        0.4990433156490326,
+        0.4896281063556671,
+        0.4846111238002777,
+        0.48152056336402893,
+        0.48007285594940186,
+        0.47685205936431885,
+        0.4764081537723541
+      ]
+    }
+  ],
+  "timing_scope": "Warm batch-one query encoding, normalization, exact score and top100 sort on reduced pool. BGE includes local HTTP. No UI, startup or index construction. Alternate method order; one pass.",
+  "exploratory_ndcg_difference": {
+    "bge_minus_minilm": -0.1271222697627738,
+    "paired_bootstrap_95pct": [
+      -0.16912601402059896,
+      -0.08670064263740979
+    ]
+  }
+}

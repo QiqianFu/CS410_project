@@ -1,0 +1,47 @@
+{
+  "scope": "214 project development queries against full 47,382-document corpus; no holdout scoring",
+  "n_queries": 214,
+  "n_documents": 47382,
+  "environment": {
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "device": "mps",
+    "torch_threads": 4
+  },
+  "index_seconds": 8.986233250238001,
+  "encode_seconds": 100.57854258269072,
+  "embedding_bytes": 72778752,
+  "token_lengths": {
+    "p50": 161.0,
+    "p90": 529.0,
+    "p95": 836.0,
+    "p99": 2385.1900000000023,
+    "over_256": 13434,
+    "total": 47382
+  },
+  "sanitized_title_only": 351,
+  "metrics": {
+    "bm25": {
+      "MRR@10": 0.11657209612817089,
+      "Recall@10": 0.2030373831775701,
+      "nDCG@10": 0.13149262597913644,
+      "p50_ms": 10.097896214574575,
+      "p95_ms": 10.834954213351011
+    },
+    "dense": {
+      "MRR@10": 0.3603100430203235,
+      "Recall@10": 0.528991433021807,
+      "nDCG@10": 0.38069285363184074,
+      "p50_ms": 21.31939586251974,
+      "p95_ms": 25.370858330279574
+    },
+    "hybrid": {
+      "MRR@10": 0.21980232903130098,
+      "Recall@10": 0.3456191588785047,
+      "nDCG@10": 0.236782114208785,
+      "p50_ms": 31.329688150435686,
+      "p95_ms": 35.776146082207546
+    }
+  },
+  "timing_note": "Single warm pass, batch-one queries; includes preprocessing/encoding/scoring/top-k; hybrid sequential sum plus fusion. Excludes startup, index building, document rendering and network. Development feasibility measurement, not production SLA."
+}

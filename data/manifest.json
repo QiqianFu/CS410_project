@@ -1,0 +1,40 @@
+{
+  "downloaded_at_utc": "2026-10-05T04:21:03.979835+00:00",
+  "files": [
+    {
+      "path": "data/raw/corpus.parquet",
+      "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/unix/corpus/corpus-00000-of-00001.parquet",
+      "revision": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "bytes": 25746785,
+      "sha256": "7bd20096c9ca2aacf2fe95c0f86660aa174a8c6eccd54240067a09aeabe6c8d1"
+    },
+    {
+      "path": "data/raw/queries.parquet",
+      "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/unix/queries/queries-00000-of-00001.parquet",
+      "revision": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "bytes": 47358,
+      "sha256": "51032d3c2ed37ad83eae8af36543743dc7b6af2d2dfe7cbd14853bcfdf81ac6c"
+    },
+    {
+      "path": "data/raw/test.tsv",
+      "url": "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/unix/test.tsv",
+      "revision": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "bytes": 26039,
+      "sha256": "a7bd24ce081b0bb892602e9b0067017dc66fd03e7593563ad095cb3cd05e92ed"
+    },
+    {
+      "path": "data/raw/dataset_card.md",
+      "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/README.md",
+      "revision": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+      "bytes": 9769,
+      "sha256": "fed31ba043da3c19d38ee13ed1d92d5a75328b3d169155ded7a4a7d499614fa5"
+    },
+    {
+      "path": "data/raw/qrels_card.md",
+      "url": "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/README.md",
+      "revision": "13595a9f221256a9a21e91c8b0fed3563382b6a7",
+      "bytes": 13995,
+      "sha256": "fd34a2830e557f1e32d46d0b34a218d280c9800ee4071579610d4ff587b4fd45"
+    }
+  ]
+}

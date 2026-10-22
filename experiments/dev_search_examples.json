@@ -1,0 +1,454 @@
+[
+  {
+    "query_id": "101158",
+    "query": "SSH tunneling via few hosts",
+    "relevant_ids": [
+      "104024",
+      "87432"
+    ],
+    "results": {
+      "bm25": [
+        {
+          "id": "50640",
+          "title": "Fastest ssh X tunneling on a local secure network",
+          "judged_relevant": false
+        },
+        {
+          "id": "14312",
+          "title": "How to restrict an SSH user to only allow SSH-tunneling?",
+          "judged_relevant": false
+        },
+        {
+          "id": "78194",
+          "title": "Getting internet to Linux VM without being detected by Network",
+          "judged_relevant": false
+        },
+        {
+          "id": "96261",
+          "title": "How to monitor user who using dropbear ssh tunneling?",
+          "judged_relevant": false
+        },
+        {
+          "id": "78335",
+          "title": "apt-get via ssh-tunnel if only port 22 is allowed",
+          "judged_relevant": false
+        }
+      ],
+      "dense": [
+        {
+          "id": "26414",
+          "title": "How to create a SSH tunnel over 2 servers?",
+          "judged_relevant": false
+        },
+        {
+          "id": "49664",
+          "title": "SSH over Socks proxy without username or password",
+          "judged_relevant": false
+        },
+        {
+          "id": "48926",
+          "title": "Tunneling SSH through multiple machines (for SOCKS)",
+          "judged_relevant": false
+        },
+        {
+          "id": "108088",
+          "title": "Secure access to remote SSH tunnel",
+          "judged_relevant": false
+        },
+        {
+          "id": "34499",
+          "title": "Are there disadvantages in SSH tunneling?",
+          "judged_relevant": false
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "78335",
+          "title": "apt-get via ssh-tunnel if only port 22 is allowed",
+          "judged_relevant": false
+        },
+        {
+          "id": "48926",
+          "title": "Tunneling SSH through multiple machines (for SOCKS)",
+          "judged_relevant": false
+        },
+        {
+          "id": "14274",
+          "title": "VPN like solution for SSH Tunneling?",
+          "judged_relevant": false
+        },
+        {
+          "id": "50640",
+          "title": "Fastest ssh X tunneling on a local secure network",
+          "judged_relevant": false
+        },
+        {
+          "id": "52234",
+          "title": "Understanding SSH tunnels",
+          "judged_relevant": false
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "101392",
+    "query": "Why does halt not turn the machine off?",
+    "relevant_ids": [
+      "8690"
+    ],
+    "results": {
+      "bm25": [
+        {
+          "id": "10695",
+          "title": "Do I need to halt in order to really turn power off?",
+          "judged_relevant": false
+        },
+        {
+          "id": "42203",
+          "title": "Turning off dual monitors with \"xset dpms force off\" does not work - why?",
+          "judged_relevant": false
+        },
+        {
+          "id": "97189",
+          "title": "Are disks interchangeable in a mirrored RAID setup?",
+          "judged_relevant": false
+        },
+        {
+          "id": "20634",
+          "title": "Why should the ECN on your machine be disabled?",
+          "judged_relevant": false
+        },
+        {
+          "id": "6787",
+          "title": "Why do some symbolic links affect program behavior?",
+          "judged_relevant": false
+        }
+      ],
+      "dense": [
+        {
+          "id": "8690",
+          "title": "What is the difference between Halt and Shutdown commands?",
+          "judged_relevant": true
+        },
+        {
+          "id": "10695",
+          "title": "Do I need to halt in order to really turn power off?",
+          "judged_relevant": false
+        },
+        {
+          "id": "42572",
+          "title": "Is halt the same as \"shutdown -H\" and poweroff the same as \"shutdown -P\"?",
+          "judged_relevant": false
+        },
+        {
+          "id": "19337",
+          "title": "What reasons would prevent a machine restart from proceeding?",
+          "judged_relevant": false
+        },
+        {
+          "id": "85359",
+          "title": "halt, poweroff, shutdown, reboot don't require root?",
+          "judged_relevant": false
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "10695",
+          "title": "Do I need to halt in order to really turn power off?",
+          "judged_relevant": false
+        },
+        {
+          "id": "6787",
+          "title": "Why do some symbolic links affect program behavior?",
+          "judged_relevant": false
+        },
+        {
+          "id": "18503",
+          "title": "How does the power button shut the computer down without root permission?",
+          "judged_relevant": false
+        },
+        {
+          "id": "117926",
+          "title": "Try to disable console output, console=null doesn't work",
+          "judged_relevant": false
+        },
+        {
+          "id": "8690",
+          "title": "What is the difference between Halt and Shutdown commands?",
+          "judged_relevant": true
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "101797",
+    "query": "How to report time and other information on all bash commands?",
+    "relevant_ids": [
+      "12059",
+      "91995"
+    ],
+    "results": {
+      "bm25": [
+        {
+          "id": "116962",
+          "title": "Character encoding issue with my linux install?",
+          "judged_relevant": false
+        },
+        {
+          "id": "137879",
+          "title": "How to get the value from rows and columns from text file in bash?",
+          "judged_relevant": false
+        },
+        {
+          "id": "57724",
+          "title": "Keep all commands in bash history?",
+          "judged_relevant": false
+        },
+        {
+          "id": "26671",
+          "title": "How can I track who SSH'es into my linux machine?",
+          "judged_relevant": false
+        },
+        {
+          "id": "49559",
+          "title": "Bash history with timestamps",
+          "judged_relevant": false
+        }
+      ],
+      "dense": [
+        {
+          "id": "3466",
+          "title": "How can I display the time when a command was executed in my bash prompt?",
+          "judged_relevant": false
+        },
+        {
+          "id": "91995",
+          "title": "Time all executions in bash",
+          "judged_relevant": true
+        },
+        {
+          "id": "52313",
+          "title": "How to get execution time of a script effectively?",
+          "judged_relevant": false
+        },
+        {
+          "id": "12068",
+          "title": "How to measure time of program execution and store that inside a variable",
+          "judged_relevant": false
+        },
+        {
+          "id": "86000",
+          "title": "How can you log every command typed",
+          "judged_relevant": false
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "91995",
+          "title": "Time all executions in bash",
+          "judged_relevant": true
+        },
+        {
+          "id": "26671",
+          "title": "How can I track who SSH'es into my linux machine?",
+          "judged_relevant": false
+        },
+        {
+          "id": "49559",
+          "title": "Bash history with timestamps",
+          "judged_relevant": false
+        },
+        {
+          "id": "107692",
+          "title": "Where does bash store the time commands were executed?",
+          "judged_relevant": false
+        },
+        {
+          "id": "57724",
+          "title": "Keep all commands in bash history?",
+          "judged_relevant": false
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "102312",
+    "query": "No matter how many times I try re-installing Linux Mint, I get a GRUB error. How do I fix it?",
+    "relevant_ids": [
+      "138067"
+    ],
+    "results": {
+      "bm25": [
+        {
+          "id": "15055",
+          "title": "Grub2 Error Loading Kernel",
+          "judged_relevant": false
+        },
+        {
+          "id": "75075",
+          "title": "Photoshop in Wine won't open, gives \"File not found\" error",
+          "judged_relevant": false
+        },
+        {
+          "id": "125499",
+          "title": "Elementary OS only booting from USB, cannot boot to partitions on SSD (Windows and eOS)",
+          "judged_relevant": false
+        },
+        {
+          "id": "79086",
+          "title": "grub rescue prompt after boot-repair",
+          "judged_relevant": false
+        },
+        {
+          "id": "81190",
+          "title": "Does CentOS 5.9 need Grub to run on hardware RAID?",
+          "judged_relevant": false
+        }
+      ],
+      "dense": [
+        {
+          "id": "74070",
+          "title": "Linux Mint on laptop fails, gives grub error",
+          "judged_relevant": false
+        },
+        {
+          "id": "64798",
+          "title": "unable to install GRUB in /dev/sda, Linux Mint 14.1 Nadia",
+          "judged_relevant": false
+        },
+        {
+          "id": "41170",
+          "title": "Cannot boot Linux Mint after installing Windows (First) and Linux Mint (Second)",
+          "judged_relevant": false
+        },
+        {
+          "id": "123214",
+          "title": "GRUB doesn't see ext4 partitions (error: no such partition)",
+          "judged_relevant": false
+        },
+        {
+          "id": "62295",
+          "title": "GRUB fails to install",
+          "judged_relevant": false
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "79086",
+          "title": "grub rescue prompt after boot-repair",
+          "judged_relevant": false
+        },
+        {
+          "id": "123214",
+          "title": "GRUB doesn't see ext4 partitions (error: no such partition)",
+          "judged_relevant": false
+        },
+        {
+          "id": "74070",
+          "title": "Linux Mint on laptop fails, gives grub error",
+          "judged_relevant": false
+        },
+        {
+          "id": "15055",
+          "title": "Grub2 Error Loading Kernel",
+          "judged_relevant": false
+        },
+        {
+          "id": "55398",
+          "title": "Getting \"NTFS5: No ang0\" error message when booting Linux Mint",
+          "judged_relevant": false
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "102624",
+    "query": "What does a dot after the file permission bits mean?",
+    "relevant_ids": [
+      "146255"
+    ],
+    "results": {
+      "bm25": [
+        {
+          "id": "50541",
+          "title": "What does gpg error code 2(GPG_ERR_UNKNOWN_PACKET) mean?",
+          "judged_relevant": false
+        },
+        {
+          "id": "84380",
+          "title": "What are .in files?",
+          "judged_relevant": false
+        },
+        {
+          "id": "72767",
+          "title": "What does `chown root.root $file` mean?",
+          "judged_relevant": false
+        },
+        {
+          "id": "57848",
+          "title": "File permission mechanism in Unix like systems",
+          "judged_relevant": false
+        },
+        {
+          "id": "61570",
+          "title": "What does it mean if a directory has only x (executable) permission for certain user/group?",
+          "judged_relevant": false
+        }
+      ],
+      "dense": [
+        {
+          "id": "93269",
+          "title": "How umask() system call is masking the permission",
+          "judged_relevant": false
+        },
+        {
+          "id": "27250",
+          "title": "Uppercase S in permissions of a folder",
+          "judged_relevant": false
+        },
+        {
+          "id": "146255",
+          "title": ". (dot) in file mode",
+          "judged_relevant": true
+        },
+        {
+          "id": "57848",
+          "title": "File permission mechanism in Unix like systems",
+          "judged_relevant": false
+        },
+        {
+          "id": "92071",
+          "title": "File Permissions mode ending in @ or +",
+          "judged_relevant": false
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "57848",
+          "title": "File permission mechanism in Unix like systems",
+          "judged_relevant": false
+        },
+        {
+          "id": "49666",
+          "title": "What does \"0\" mean in the owner and group permission lists of a file/folder?",
+          "judged_relevant": false
+        },
+        {
+          "id": "103376",
+          "title": "What does the \"s\" mean in the following permission:\"-rwsr-x---\"",
+          "judged_relevant": false
+        },
+        {
+          "id": "45407",
+          "title": "How do I edit a file and preserve its access control list / SELinux security context?",
+          "judged_relevant": false
+        },
+        {
+          "id": "2440",
+          "title": "how to view a directory's permission",
+          "judged_relevant": false
+        }
+      ]
+    }
+  }
+]

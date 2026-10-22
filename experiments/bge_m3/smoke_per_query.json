@@ -1,0 +1,3426 @@
+[
+  {
+    "query_id": "101158",
+    "query": "SSH tunneling via few hosts",
+    "minilm": {
+      "MRR@10": 0.2,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.23719771276929622
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "101392",
+    "query": "Why does halt not turn the machine off?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "101797",
+    "query": "How to report time and other information on all bash commands?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8175295903539445
+    }
+  },
+  {
+    "query_id": "102312",
+    "query": "No matter how many times I try re-installing Linux Mint, I get a GRUB error. How do I fix it?",
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "minilm": {
+      "MRR@10": 0.1111111111111111,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3010299956639812
+    }
+  },
+  {
+    "query_id": "102624",
+    "query": "What does a dot after the file permission bits mean?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.14285714285714285,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3333333333333333
+    }
+  },
+  {
+    "query_id": "102812",
+    "query": "Can't execute a file with execute permission bit set",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "103549",
+    "query": "Yanked USB Key During Move",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.13636363636363635,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.13636363636363635,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "10355",
+    "query": "git and remote security with Encfs",
+    "bge_m3": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "103963",
+    "query": "cycle through one command's output and use in another command",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "104125",
+    "query": "How do I delete files with spaces in them in bash script?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.1111111111111111,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3010299956639812
+    }
+  },
+  {
+    "query_id": "10418",
+    "query": "How to find power draw in watts?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "105030",
+    "query": "Bash Syntax Colouring",
+    "bge_m3": {
+      "MRR@10": 0.125,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.31546487678572877
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "105220",
+    "query": "Why is learning command line imporatant?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "105940",
+    "query": "Nested POSIX groups in Linux",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "106680",
+    "query": "Invert colors on one window",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "107168",
+    "query": "What's the practical difference between `command` and $(command)?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.6,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5147714448836774
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "10731",
+    "query": "Common multiple SSH connections file handling issue",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8065735963827293
+    }
+  },
+  {
+    "query_id": "108782",
+    "query": "Pass the output of previous command to next as an argument",
+    "bge_m3": {
+      "MRR@10": 0.1,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.2890648263178879
+    },
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "109862",
+    "query": "#!/bin/bash: No such file or directory",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "110401",
+    "query": "Need a command sequence that will move files from one directory to another based on a particular year?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "110595",
+    "query": "Why do forked processes sometimes appear with brackets [] around their name in ps?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9469024295259745
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "111331",
+    "query": "Evolution of the shell",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "111355",
+    "query": "How to redirect the output of any command?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "113589",
+    "query": "How to have longer key bindings for stty",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "113774",
+    "query": "Permission denied to change gid(group) of a file I own",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "11406",
+    "query": "How to search for file contents",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "116210",
+    "query": "What is the appropriate kernel for the i7-4770K CPU?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "117184",
+    "query": "Most efficient way of purging of 10TB data from SAN?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "117609",
+    "query": "Capture Error of LS to file",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.1,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.2890648263178879
+    }
+  },
+  {
+    "query_id": "117643",
+    "query": "Check for Process if Same is Running",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.5,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.21840743681816419
+    }
+  },
+  {
+    "query_id": "119662",
+    "query": "Can we make grep faster by indexing words in files?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "119779",
+    "query": "alternatives to adding entry in /etc/hosts",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9674679834891693
+    }
+  },
+  {
+    "query_id": "119812",
+    "query": "setting environment variable as a function of another env variable",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "120134",
+    "query": "Terminal data flows",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "12046",
+    "query": "Is there any book , Tutorial on very very advanced shell scripting",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "121761",
+    "query": "Having ssh tunneling itself for remote access from a third machine",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.18154179253735267
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.6666666666666666,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.49818925746641285
+    }
+  },
+  {
+    "query_id": "12203",
+    "query": "\"rsync: failed to set permissions on ...\" error with rsync -a or -p option",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "122399",
+    "query": "Where is the value for current \"In USE\" keyboard layout in the system",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "12332",
+    "query": "Which are the biggest offshoots of UNIX?",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "124995",
+    "query": "TAR Backup to Remote Server",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "126068",
+    "query": "How to know my server's time offset?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "126176",
+    "query": "VPN client for linux machine + support checkpoint gateway",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "127978",
+    "query": "ext4 to btrfs conversion: how many times the whole volume will be read during the process?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "128921",
+    "query": "Regular expressions in a shell",
+    "bge_m3": {
+      "MRR@10": 0.125,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.31546487678572877
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "129596",
+    "query": "Some puzzles of how to close file descriptors on sh or bash",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "130796",
+    "query": "What is the difference between all and default in kernel setting?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "130844",
+    "query": "How do I route traffic between eth0:0 and eth0",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "13147",
+    "query": "Rename all the files within a folder with prefix \u201cUnix_\u201d",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6131471927654584
+    }
+  },
+  {
+    "query_id": "13157",
+    "query": "Renaming multiple files based on their contents",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "13208",
+    "query": "GCC installation prefix under Linux",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "132115",
+    "query": "How to find reason a notebook wakes up?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "13260",
+    "query": "How to run command at startup in linux?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "13314",
+    "query": "File system for an SSD drive",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "134483",
+    "query": "Why my ethernet interface is called enp0s10 instead of eth0?",
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "137219",
+    "query": "Execute snippet of code when key is pressed",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.14285714285714285,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3333333333333333
+    }
+  },
+  {
+    "query_id": "137486",
+    "query": "Disallow Changing of Passwords",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "137634",
+    "query": "\"including\" files in fstab",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "137856",
+    "query": "How hide the grub 2 start up screen in debian during bootup?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "138737",
+    "query": "tmux protocol mismatch with no upgrade",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "139886",
+    "query": "Terminal sometimes fails to find executables on local directory",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "14010",
+    "query": "The merits of a partitionless filesystem",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9060254355346823
+    },
+    "bge_m3": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.23463936301137822
+    }
+  },
+  {
+    "query_id": "140565",
+    "query": "Backup of data from Linux PC",
+    "bge_m3": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "140857",
+    "query": "i3 mirrors laptop screen on monitor, wasting space",
+    "minilm": {
+      "MRR@10": 0.1,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.2890648263178879
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "144070",
+    "query": "What is \"built-in\" command in bash",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "144109",
+    "query": "command type \"hashed\"?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "1449",
+    "query": "Lightweight outgoing SMTP server",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "145133",
+    "query": "How to search and list files and folders with specific pattern?",
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.41183384043543503
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "146062",
+    "query": "Missing repository problem (404 Not Found)",
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "146145",
+    "query": "How do I stop a bash shell PS1 color to stop at the end of the command?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "146521",
+    "query": "Result of diff two files with switched lines says missing the same line twice",
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "147831",
+    "query": "Get number of installed RAM sticks on server and size",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "148953",
+    "query": "Unix Useradd - Audit list of users added to system",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "152426",
+    "query": "How to combine arithmetic expansion and brace expansion?",
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.21840743681816419
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "15324",
+    "query": "None of the dot-files is sourced when running bash via ssh, part II",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "153569",
+    "query": "SSH - Is it possible for an SSH session to take complete control of the client?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "155418",
+    "query": "Is it possible to run binvox (or any X11 app) on a Linux server without display?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "1555",
+    "query": "How can I move files by type recursively from a directory and its sub-directories to another directory?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "15611",
+    "query": "What is the difference between 'su -' and 'su root'?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8385465274895063
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "16120",
+    "query": "In bash how can I change the color of my command prompt?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8772153153380493
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    }
+  },
+  {
+    "query_id": "16785",
+    "query": "Is 'some_program <some_file' faster than 'cat some_file | some_program'?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "17428",
+    "query": "Moved bin and other folders! How to get them back?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "17865",
+    "query": "How can I find out which package installed a particular executable?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "18151",
+    "query": "How to follow links in linux man pages?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "18760",
+    "query": "How does the \"tail\" command's \"-f\" parameter work?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "18841",
+    "query": "Measuring RAM usage of a program",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "1910",
+    "query": "How linux handles multiple path separators (/home////username///file)",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.6666666666666666,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6364391809889587
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.7844801364718914
+    }
+  },
+  {
+    "query_id": "19654",
+    "query": "Changing extension to multiple files",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.75,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8318724637288826
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.75,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8048099750039491
+    }
+  },
+  {
+    "query_id": "19882",
+    "query": "Directory size calculation difference",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "2010",
+    "query": "What does the Broken pipe message mean in an SSH session?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "20112",
+    "query": "sudo without password - security?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "2038",
+    "query": "Commandline gstreamer player",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "20536",
+    "query": "reformatting output with aligned columns",
+    "bge_m3": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "minilm": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "20878",
+    "query": "Tmux not scaling to fill the window",
+    "minilm": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "21316",
+    "query": "Which application should I blame for compulsively creating a directory again and again?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "21956",
+    "query": "Pretty tail -f for log files",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "22419",
+    "query": "Show lines matching a pattern and the 4 lines before each",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "22604",
+    "query": "How to bulk convert all the file in a file system branch between Unix and Windows line break format?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "22674",
+    "query": "Shell script for moving oldest files?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "22762",
+    "query": "How to give regular users the write privilege to an external drive?",
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "23833",
+    "query": "How can I tell what version of linux I'm using?",
+    "bge_m3": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "24625",
+    "query": "How to completely disable swap?",
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "24989",
+    "query": "How to use regrex with AWK for string replacement in this example?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "2505",
+    "query": "Which run dialog",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "25541",
+    "query": "Updating tar.gz daily only with changed files",
+    "bge_m3": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "26035",
+    "query": "What are suitable distros for the Asus EEE PC 701 4G?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "26237",
+    "query": "ISO file readonly?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "26598",
+    "query": "How can I increase the number of inodes in an ext4 filesystem?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "26676",
+    "query": "How to check if a shell is login/interactive/batch",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    }
+  },
+  {
+    "query_id": "27178",
+    "query": "Vim :s replace first N < g occurrences on a line",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "28363",
+    "query": "What's the difference between \"s\" and \"S\" in ls -la?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "28615",
+    "query": "How to hide commands typed in a Linux shell?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8772153153380493
+    }
+  },
+  {
+    "query_id": "28771",
+    "query": "How to remove last part of a path in bash?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "30111",
+    "query": "How to grep a text recursively on BusyBox 1.0?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "30956",
+    "query": "How to access the data stored in guest operating system(i.e Virtual machine) from Host system",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "32314",
+    "query": "using SSH to connect to remote CentOS 5.6 server where Firefox running on server is very slow",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "3239",
+    "query": "How can I reproduce commands run on one machine on another machine?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "33030",
+    "query": "process files in a directory as they appear",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.6666666666666666,
+      "Recall@100": 0.8333333333333334,
+      "nDCG@10": 0.5305612581960207
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.16666666666666666,
+      "Recall@100": 0.6666666666666666,
+      "nDCG@10": 0.3026024134988135
+    }
+  },
+  {
+    "query_id": "33099",
+    "query": "How to check progress when cloning a disk using `dd`?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "33203",
+    "query": "How does load average work with modern CPU's?",
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "33519",
+    "query": "How to make X less sensitive when right clicking?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "34004",
+    "query": "How does tcp-keepalive work in ssh?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "3431",
+    "query": "What to use to harden Linux box? Apparmor, SELinux, grsecurity, SMACK, chroot?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    }
+  },
+  {
+    "query_id": "34898",
+    "query": "Can an interupt be processed by software, without hardware support?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "35732",
+    "query": "What is the easiest way to execute text from tail at the command line?",
+    "bge_m3": {
+      "MRR@10": 0.14285714285714285,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3333333333333333
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "3757",
+    "query": "Find the disk-space usage of a directory and all it's files",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "3809",
+    "query": "How can I make a program executable from everywhere",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "3842",
+    "query": "How can I scroll within the output of my watch command?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "38634",
+    "query": "Is there any way to exit \"less\" without clearing the screen?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "40442",
+    "query": "Which installed software packages use the most disk space on Debian?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "40749",
+    "query": "Remove duplicate $PATH entries with awk command",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "41770",
+    "query": "How can I copy a file and create the target directories at the same time?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 0.125,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.31546487678572877
+    }
+  },
+  {
+    "query_id": "43481",
+    "query": "File not found for file which is there",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.2,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 0.6666666666666666,
+      "nDCG@10": 0.18154179253735267
+    }
+  },
+  {
+    "query_id": "43617",
+    "query": "Tools to visualize file size distributions",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.6666666666666666,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.4776237035032179
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "4402",
+    "query": "What is a Superblock, Inode, Dentry and a File?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "44068",
+    "query": "Use a shell variable to execute a comand",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "45120",
+    "query": "Given a git patch id, how to find out which kernel release contains it?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "4595",
+    "query": "Searching for a command line tagging tool for mp3 and ogg that supports pictures",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "46645",
+    "query": "how can I use bash as my login shell when my sysadmin refuses to let me change it",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "48124",
+    "query": "File descriptor linked to socket or pipe in proc",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "49003",
+    "query": "How do I unbooklet a PDF-booklet?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "49471",
+    "query": "How do I find out if my computer has PAE using Linux?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "49785",
+    "query": "Distribution for eldery people",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "50279",
+    "query": "Is it against linux ethos to provide a progress indicator for running commands?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "50313",
+    "query": "How do I perform an action on all files with a specific extension in subfolders in an elegant way?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    }
+  },
+  {
+    "query_id": "50508",
+    "query": "Reusing ssh session for repeated rsync commands",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.7903864795495061
+    }
+  },
+  {
+    "query_id": "51971",
+    "query": "Ssh through two servers and a user in one command line",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.18154179253735267
+    },
+    "minilm": {
+      "MRR@10": 0.125,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.1480409554829326
+    }
+  },
+  {
+    "query_id": "52268",
+    "query": "Why is it a bad idea to run as root?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "52349",
+    "query": "Bash while loop and reading from pipe",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "53250",
+    "query": "Package managers for local installations under home directory",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    }
+  },
+  {
+    "query_id": "53591",
+    "query": "Command line e-mailing",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.9197207891481876
+    }
+  },
+  {
+    "query_id": "54975",
+    "query": "How to check that a daemon is listening on what interface?",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.1111111111111111,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3010299956639812
+    }
+  },
+  {
+    "query_id": "55576",
+    "query": "PS command ouput limited to 80 bytes only",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "55848",
+    "query": "Xmodmap on bashrc not working",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "56065",
+    "query": "Where to place a Bash shell redirection for a command?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "56473",
+    "query": "Linux isn't sure whether a file exists or not",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.3125,
+      "Recall@100": 0.6875,
+      "nDCG@10": 0.6136525857537392
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.3125,
+      "Recall@100": 0.8125,
+      "nDCG@10": 0.5677211578528083
+    }
+  },
+  {
+    "query_id": "56479",
+    "query": "How to delete a file to the trash in BASH (Linux)",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.5,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6934264036172708
+    }
+  },
+  {
+    "query_id": "57570",
+    "query": "Connect to SSH from outside LAN",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "58017",
+    "query": "Upstart script produces folder with question mark at the end. Why?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "58344",
+    "query": "mounting problem during installation of archlinux on dell xps one",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "60257",
+    "query": "How to create a sequence with leading zeroes using brace expansion",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "604",
+    "query": "Isn't less just more?",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "60710",
+    "query": "Cannot boot into Windows 7 after deleting Linux partitions",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "60905",
+    "query": "Shell script to delete all files which are older",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5802792108518124
+    }
+  },
+  {
+    "query_id": "61305",
+    "query": "What should I check after an unauthorized access?",
+    "bge_m3": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    }
+  },
+  {
+    "query_id": "61646",
+    "query": "Why are .so files executable?",
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "61947",
+    "query": "Move files replacing?",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "62355",
+    "query": "Is there a tool/website to compare package status in different Linux distributions?",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "63284",
+    "query": "why cannot rename subdir when parent dir owner is not the same user",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "64672",
+    "query": "How to cut (select) a field from text line counting from the end?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "65354",
+    "query": "Why can't I trim a file using `head`?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5802792108518124
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8772153153380493
+    }
+  },
+  {
+    "query_id": "65505",
+    "query": "How can I configure zsh to let it explain to me where I can retrieve an executable instead of saying file not found?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "66131",
+    "query": "upgrade OpenSSL from 0.9.8w to 1.0.0i or 1.0.1a on Linux server",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "6681",
+    "query": "Re hardlink and old rsnapshot backups",
+    "minilm": {
+      "MRR@10": 0.125,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.31546487678572877
+    },
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "685",
+    "query": "Why put things other than /home to a separate partition?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "71176",
+    "query": "Howto find duplicate files on disk",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "71221",
+    "query": "How to use find to remove *.py~ and *.pyc files at once?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "71504",
+    "query": "File extensions and association with programs in linux",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 0.14285714285714285,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3333333333333333
+    }
+  },
+  {
+    "query_id": "71857",
+    "query": "What is the @ after directory listing mean?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.8549453387073993
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "73293",
+    "query": "In bash, how can I erase an alias without logout?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "73750",
+    "query": "difference between function foo() {} and foo() {}",
+    "bge_m3": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "7412",
+    "query": "How to reconnect a logically disconnected USB device?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "74867",
+    "query": "Can I bridge \"backwards\" from an ssh connection to my local emacs-server?",
+    "bge_m3": {
+      "MRR@10": 0.1,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.2890648263178879
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "75289",
+    "query": "difference between non-builtin 'test' and '['",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "76162",
+    "query": "How do I capture the return status and use tee at the same time in korn shell?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 0.6666666666666666,
+      "nDCG@10": 0.34222207292834145
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.3333333333333333,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.45390362024822023
+    }
+  },
+  {
+    "query_id": "7631",
+    "query": "error booting the custom compiled kernel 2.6.37 on ubuntu 10.04 : gave up waiting on root device",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6240505200038379
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.7977228895450266
+    }
+  },
+  {
+    "query_id": "77852",
+    "query": "How to recover from a chmod -R 000 /bin?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "78176",
+    "query": "vmblock on archlinux",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "78442",
+    "query": "How to start tmux so that it won't get killed on exit in last windows?",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "78659",
+    "query": "Setting up Helvetica with fontconfig",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "79211",
+    "query": "Can linux systems on multiple virtual machines share the same swap partition?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "7998",
+    "query": "Which bash will expand  {1..$VAR} in the same way that zsh does",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "80362",
+    "query": "What does <<< mean?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "80692",
+    "query": "Refer to an item in `dirs`",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.125,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.31546487678572877
+    }
+  },
+  {
+    "query_id": "81677",
+    "query": "Setting up network from a \"minimal\" CentOS 6.4 install",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6934264036172708
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "82612",
+    "query": "Installed Win7 after Ubuntu, Win removed Ubuntu boot option",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    }
+  },
+  {
+    "query_id": "82805",
+    "query": "file modified while doing scp/cp",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "83357",
+    "query": "Staggering the authentication delay on failed `su` or `sudo`",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "84175",
+    "query": "Create a symbolic link relative to the current directory",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "84544",
+    "query": "Mapping single key (such as 'F1') to multiple keys (such as 'Ctrl+C') in Gnome",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "84760",
+    "query": "Should /usr and /home be on different partitions?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.1,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.2890648263178879
+    }
+  },
+  {
+    "query_id": "85928",
+    "query": "How to make apt recognize an installed tar package?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "87380",
+    "query": "Using a reference to a bash string variable in sed",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0.25,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.43067655807339306
+    }
+  },
+  {
+    "query_id": "88675",
+    "query": "Is there any way to check df -k hanging for nfs mount issues?",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.5
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "90198",
+    "query": "What happens to argument in alias after using it once?",
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    },
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "90299",
+    "query": "How to get 256 color support in a login shell TTY?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "9107",
+    "query": "How can I run Firefox on Linux headlessly (i.e. without requiring libgtk-x11-2.0.so.0)?",
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "92710",
+    "query": "How to create alias to kill processes running on a TCP/IP port?",
+    "minilm": {
+      "MRR@10": 0.3333333333333333,
+      "Recall@10": 0.16666666666666666,
+      "Recall@100": 0.6666666666666666,
+      "nDCG@10": 0.19518900079066107
+    },
+    "bge_m3": {
+      "MRR@10": 1.0,
+      "Recall@10": 0.5833333333333334,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.7935840677649109
+    }
+  },
+  {
+    "query_id": "92876",
+    "query": "How to copy multiple files but keep their extensions the same?",
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    },
+    "minilm": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    }
+  },
+  {
+    "query_id": "92920",
+    "query": "Use the command bar in bash without I/O?",
+    "minilm": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.0,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "93117",
+    "query": "find all commands with wh, find by part of keyword in man page",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "94780",
+    "query": "Alternative shells (Javascript, Ruby, etc)?",
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    },
+    "bge_m3": {
+      "MRR@10": 0.2,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.38685280723454163
+    }
+  },
+  {
+    "query_id": "96728",
+    "query": "Extract a single file from a tar file and put it to another directory",
+    "bge_m3": {
+      "MRR@10": 0.16666666666666666,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.3562071871080222
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  },
+  {
+    "query_id": "98868",
+    "query": "Self complied version of GCC overwriting package installed version",
+    "minilm": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6871475159848289
+    },
+    "bge_m3": {
+      "MRR@10": 0,
+      "Recall@10": 0.0,
+      "Recall@100": 0.3333333333333333,
+      "nDCG@10": 0.0
+    }
+  },
+  {
+    "query_id": "9926",
+    "query": "Can I redirect stdout from a background application after starting it?",
+    "bge_m3": {
+      "MRR@10": 0.5,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 0.6309297535714575
+    },
+    "minilm": {
+      "MRR@10": 1.0,
+      "Recall@10": 1.0,
+      "Recall@100": 1.0,
+      "nDCG@10": 1.0
+    }
+  }
+]

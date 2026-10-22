@@ -1,0 +1,82 @@
+[
+  {
+    "query": {
+      "_id": "101158",
+      "title": "",
+      "text": "SSH tunneling via few hosts"
+    },
+    "positive_documents": [
+      {
+        "_id": "104024",
+        "title": "How to access a private network behind a router? Can't port forward",
+        "text": "I have a video surveillance system (a bunch of ip cameras, with private IPs) behind a router in a distant location. The only ISP that's available at that location has provided me with a 3G/4G USB dongle (so basically mobile internet). Apparently this dongle (which connects to the router) does some routing/magic by itself (and is not configurable) so I can't use the router to do port forwarding (not in anyway that helps at least). This means that while the cameras have internet access (so can push information to me), I can't access them directly over the internet (so basically, no live feeds). I'm thinking of getting around this by putting a low power computer (software doesn't really matter much in this question, but I'll use Linux) in the same subnet as the IP cameras - let's call this computer A; I also have a VPS rented somewhere that is publicly accessible via the internet - let's call it B. I think that this setup should allow me to work around the issue with my live feeds. At least conceptually if I get A to open a tunnel to B then via B I should have access to A's network. Presuming the above works (I don't see why not, but .. that's why I'm asking) can you guys recommend a system that can accomplish the above with at little fuss as possible? I mean .. should I set-up a VPN with A as a VPN client and B as a VPN server; then anyone who wants to view the cameras simply connects to the VPN server installed on B? I think this should work, but maybe there's an easier way than setting up VPN on every computer from where I want to check the cameras. I'm not directly interested in the software (I'm sure that exists and I'll manage to configure it) but rather the networking concepts. The ideal situation would be that I'd connect to B on (for example) port 8080 and that traffic will automatically be routed from B through a tunnel to A, at which point a will feed data obtained from camera \"1\" through that connection; then 8081 from camera \"2\" and so on."
+      },
+      {
+        "_id": "87432",
+        "title": "ssh to private-ip",
+        "text": "I have a computer with CentOS (computer A) that configured as has an private ip 10.150.5.141 (with restricted firewall), can access internet and my ArchLinux VPS (computer B) with real ip w.x.y.z How can I make another pc (computer C) that could access computer B to connect to computer A, but computer C cannot connect to computer A directly (because it's on A's own private network)? I know that a tunnel can open local ports to another computer:port, but how to do the opposite? I want to access computer A using `ssh` through computer B but computer B cannot access computer A, because the network on computer A is restrictive (can go out, but can't go in, because I have no access to their router) I want something like this:               ssh -connect-to w.x.y.z:22 -open-port vvv -forward-to 10.150.5.141 -port 22      so that when I `ssh w.x.y.z:vvv` from computer C it will forwarded to private network `10.150.5.141:22`."
+      }
+    ]
+  },
+  {
+    "query": {
+      "_id": "101392",
+      "title": "",
+      "text": "Why does halt not turn the machine off?"
+    },
+    "positive_documents": [
+      {
+        "_id": "8690",
+        "title": "What is the difference between Halt and Shutdown commands?",
+        "text": "What is the difference between the `halt` and `shutdown` commands?"
+      }
+    ]
+  },
+  {
+    "query": {
+      "_id": "101797",
+      "title": "",
+      "text": "How to report time and other information on all bash commands?"
+    },
+    "positive_documents": [
+      {
+        "_id": "12059",
+        "title": "Forcing an 'added' alias to every command",
+        "text": "Is it possible to forcibly add a timing alias (for lack of a better way to phrase it) to every command in `bash`? For example, I would like to have a specific user who whenever a command is run, it is always wrapped either with `date` before and after, or `time`. Is this possible, and, if so, how?"
+      },
+      {
+        "_id": "91995",
+        "title": "Time all executions in bash",
+        "text": "Is there a way to run _all_ commands in `bash` as if they were invoked with `time` in front? I want that I could type `$ some_command` and this will actually invoke `$ time some_command`."
+      }
+    ]
+  },
+  {
+    "query": {
+      "_id": "102312",
+      "title": "",
+      "text": "No matter how many times I try re-installing Linux Mint, I get a GRUB error. How do I fix it?"
+    },
+    "positive_documents": [
+      {
+        "_id": "138067",
+        "title": "Could not boot from an external hard drive",
+        "text": "I burned a live session of Linux Mint 17 Cinnamon to a USB stick. Then I installed LM17C into an external hard drive by using this USB stick. I managed to do it and even successfully started on my computer. However I have tried to boot it on another computer, yet it did not started and gave the error below:               error: file '/boot/grub/i386-pc/normal.mod' not found.     entering rescue mode...     grub rescue >      My computer has an Intel processor, but the second PC has AMD. I think this is the problem. I do not know how to solve it, though."
+      }
+    ]
+  },
+  {
+    "query": {
+      "_id": "102624",
+      "title": "",
+      "text": "What does a dot after the file permission bits mean?"
+    },
+    "positive_documents": [
+      {
+        "_id": "146255",
+        "title": ". (dot) in file mode",
+        "text": "I `tar` a folder on windows and `untar` on RHEL machine. `ls -l` shows a `.` in file mode and folders are in `blue + yellow background`.               [root@xt-storage-01 apache-tomcat-8.0.5]# ls -l     total 120     drwxrwxrwx. 2 root root  4096 Jul 24 11:18 bin     drwxrwxrwx. 2 root root  4096 Jul 24 11:18 conf     drwxrwxrwx. 2 root root  4096 Jul 24 11:18 lib      what's the meaning of `.` at the end of file mode?"
+      }
+    ]
+  }
+]

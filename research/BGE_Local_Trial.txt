@@ -1,0 +1,35 @@
+LinuxLens local BGE-M3 trial
+October 5, 2026
+
+Conclusion: Local Ollama BGE-M3 works as a dense retriever, but this bounded test does not justify replacing the existing MiniLM baseline. Keep encoder selection open; no extra model-training or agent work is required.
+
+Scope and reproducibility
+214 existing development queries; 2,316 candidates selected before scoring: 2,000 documents ranked by SHA256 of 410:<document_id>, union all 333 development-positive document IDs (17 overlap the sample). No holdout query is scored.
+Both methods search exactly this pool with exact dot-product retrieval on normalized vectors. All development positives are included. This positive-enriched pool is easier than the 47,382-document corpus; these scores are not comparable to the original full-corpus table.
+
+Measured results on the reduced pool
+Method       nDCG@10  MRR@10   Recall@10  Recall@100  p50 ms  p95 ms
+minilm       0.6982   0.6694   0.8305     0.9626      7.4     9.8
+bge_m3       0.5710   0.5408   0.7332     0.9071      178.8     183.5
+
+Configuration and boundaries
+Ollama 0.32.13; bge-m3:latest F16, 566.7M parameters, 1024 dimensions. Digest: 7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab
+BGE context set to 512 tokens, confirmed by /api/ps; truncate=true; no query instruction prefix. The model supports a longer native context, but this test deliberately caps it. Corpus batch size 32. Only dense output is used; BGE learned sparse weights and ColBERT are outside scope.
+MiniLM uses the existing pinned all-MiniLM-L6-v2 model, 384 dimensions, 256-token cap, Sentence Transformers on MPS, and cached corpus vectors.
+Different tokenizers, pooling, context budgets, model families and runtimes mean this is a practical configuration comparison, not an isolated experiment on model size. More context and more parameters do not guarantee better retrieval. Pretraining overlap has not been ruled out.
+Latency includes batch-one query encoding, vector normalization, exact scores and top-100 sorting on the reduced pool. BGE includes localhost HTTP; MiniLM is in-process. Alternating order, three warmups per method, one pass. No UI or startup. Corpus cache reload time is not encoding cost.
+
+Verification
+All vectors were finite with nonzero norms and explicitly normalized. Independent scikit-learn nDCG agrees within 2.220446049250313e-16. Equal scores are broken by document ID in both evaluation paths. One MiniLM query had a score tie for ranks 1 and 2; the independent checker was aligned with this documented tie rule.
+Exploratory paired bootstrap: BGE-minus-MiniLM nDCG@10 = -0.1271; 95% interval [-0.1691, -0.0867]. This is development evidence on the reduced pool, not a final test claim.
+
+Decision for the proposal
+Keep BM25, semantic retrieval, and RRF as the three core modes. MiniLM is the current full-corpus baseline; local BGE is a tested option. Do not add mandatory sparse BGE, reranking, long-context tuning, or fine-tuning work. A future full-corpus BGE comparison would be necessary before making a general model-selection claim.
+
+Files
+scripts/try_ollama_bge.py; experiments/bge_m3/{smoke_config.json,smoke_results.json,smoke_per_query.json,smoke_rankings.json,candidate_ids.json,local_model.json,runtime_state.json}. Original full-corpus results remain unchanged.
+
+Primary sources checked October 5, 2026
+https://huggingface.co/BAAI/bge-m3
+https://docs.ollama.com/api/embed
+https://ollama.com/library/bge-m3

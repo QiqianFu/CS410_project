@@ -1,0 +1,10 @@
+{
+  "batch_size": 8,
+  "seconds": 2.3427919996902347,
+  "response_metadata": {
+    "model": "bge-m3:latest",
+    "total_duration": 2335550583,
+    "load_duration": 1742104791,
+    "prompt_eval_count": 2578
+  }
+}

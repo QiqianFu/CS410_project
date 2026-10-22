@@ -1,0 +1,55 @@
+"""Paths and default settings shared by all LinuxLens modules."""
+from __future__ import annotations
+
+import os
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+ROOT = Path(os.environ.get("LINUXLENS_ROOT", Path(__file__).resolve().parents[1]))
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+PROCESSED_DIR = DATA_DIR / "processed"
+SPLITS_DIR = DATA_DIR / "splits"
+INDEX_DIR = Path(os.environ.get("LINUXLENS_INDEX_DIR", ROOT / "indexes"))
+MODEL_CACHE = ROOT / "models" / "cache"
+
+# Pinned public sources (BEIR maintainers' Hugging Face revisions).
+CORPUS_REVISION = "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c"
+QRELS_REVISION = "13595a9f221256a9a21e91c8b0fed3563382b6a7"
+
+SOURCE_URL = "https://unix.stackexchange.com/questions/{doc_id}"
+
+MODES = ("bm25", "dense", "hybrid")
+
+
+@dataclass
+class BM25Config:
+    k1: float = 1.2
+    b: float = 0.75
+    stopwords: bool = False
+    stem: bool = False
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class DenseConfig:
+    model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    revision: str = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    max_tokens: int = 256
+    batch_size: int = 128
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class HybridConfig:
+    rrf_k: int = 60
+    depth: int = 100  # candidates taken from each branch before fusion
+    bm25_weight: float = 1.0
+    dense_weight: float = 1.0
+
+    def to_dict(self) -> dict:
+        return asdict(self)

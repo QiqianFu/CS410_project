@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-05",
+  "scope": "Reduced candidate pool smoke test only; not comparable to full-corpus pilot",
+  "query_count": 214,
+  "selection": "2,000 SHA256-ranked corpus documents, seed prefix 410:, union all development positives",
+  "candidate_count": 2316,
+  "judged_positive_document_count": 333,
+  "model": "bge-m3:latest",
+  "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "ollama_version": {
+    "version": "0.32.13"
+  },
+  "bge_context": 512,
+  "bge_truncate": true,
+  "bge_instruction_prefix": null,
+  "minilm_context": 256,
+  "dimension": 1024,
+  "batch_size": 32,
+  "search": "exact cosine, float32 normalized vectors",
+  "limitations": [
+    "Positive-enriched reduced pool has fewer distractors and optimistic scores.",
+    "Different model families, tokenizers, context limits and runtimes; this is not an isolated encoder ablation.",
+    "Only dense BGE output is used; no learned sparse weights or ColBERT retrieval.",
+    "No holdout scores and no full-corpus BGE index."
+  ],
+  "fingerprint": "952e24ec397b340ab04a7cda81cb869d255df2ec15e47235adcf26963c597d8a"
+}
