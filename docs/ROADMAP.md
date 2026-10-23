@@ -63,7 +63,7 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - Add a CLI subcommand `linuxlens serve`. Add tests with FastAPI's `TestClient` and the
   fake encoder in `tests/conftest.py`.
 
-### WP4. Streamlit UI, owner: _unassigned_ (proposal: interface)
+### WP4. Streamlit UI, owner: _unassigned_
 - `app/streamlit_app.py`: query box, mode selector, and a "compare all three modes" view with
   side-by-side columns. Show the title linked to unix.stackexchange.com, the excerpt, the score
   and latency.
