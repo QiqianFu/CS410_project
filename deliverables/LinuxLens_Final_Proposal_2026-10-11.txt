@@ -1,0 +1,37 @@
+LinuxLens Hybrid Retrieval for Unix Troubleshooting
+
+CS410 Fall 2026 Project Proposal
+
+#project #proposal #information-retrieval #semantic-search #linux
+
+Team Members
+
+Qiqian Fu (qiqianf2); Abuzar Hussain Mohammad (ahm7); Zixuan Ling (zling9)
+
+Project Coordinator
+
+Qiqian Fu (qiqianf2)
+
+Project Description
+
+Linux and Unix users often describe the same technical problem using different words, while commands and error messages require precise matching. LinuxLens will help users find relevant existing questions. Its emphasis is transparent comparison of retrieval methods on a fixed technical corpus, rather than a new general-purpose search engine.
+
+We will use the BEIR Unix subset of CQADupStack: 47,382 documents, 1,072 queries, and 1,693 relevance judgments. We will mitigate explicit duplicate-reference cues and compare BM25, pretrained embeddings, and reciprocal rank fusion. MiniLM and BGE-M3 are encoder options. These provide lexical matching, semantic retrieval, and fusion without score-scale calibration. We will build a simple interface for entering a query, selecting retrieval modes, and viewing top-ranked questions with excerpts, source links, and query latency, backed by a small Python search service and a Streamlit front end.
+
+We have fixed a project-specific split of 214 development and 858 holdout queries. After development choices are frozen, we will evaluate nDCG@10, MRR@10, Recall@10, and query latency, and analyze vocabulary mismatch and long-post failures. Preliminary development results favor semantic retrieval, so we will investigate when fusion helps rather than assume an improvement.
+
+Work is organized into data/BM25, semantic/hybrid retrieval, interface, and evaluation. Members can take ownership of modules and contribute across sections as needed; responsibilities may be adjusted by team agreement. Deliverables include runnable software, reproducible experiments, documentation, and a tutorial. Query reformulation and an interactive topic map remain stretch goals.
+
+Data source: https://huggingface.co/datasets/BeIR/cqadupstack
+
+Progress Report
+
+To be completed later.
+
+Project Code and Documentation Submission Link
+
+To be completed later.
+
+Project Presentation Submission Link
+
+To be completed later.

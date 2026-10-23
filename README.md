@@ -13,6 +13,7 @@ retrieval modes on the same corpus:
 
 > Status (October 2026): core package, CLI, tests and BM25 tuning are done. Fusion tuning, the
 > search service/UI, holdout evaluation and full documentation are in progress.
+> **Team members: start with [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).**
 
 ## Quick start
 
@@ -51,8 +52,10 @@ tests/          pytest unit tests (synthetic corpus, no model download)
 data/splits/    fixed dev/holdout query ids and qrels
 results/        evaluation reports written by `linuxlens evaluate --output`
 experiments/    October pilot records (reproduced exactly by the package)
-scripts/        original pilot and data-audit scripts
-research/       data audit, BM25 tuning/leakage analysis, BGE-M3 trial notes
+scripts/        pilot, data-audit and dev tuning scripts
+research/       data audit, BM25 tuning/leakage analysis, BGE-M3 trial, proposal-stage notes
+docs/           roadmap (plan, deadlines, decisions, open tasks) and contribution log
+deliverables/   submitted proposal text, progress report draft, design notes
 ```
 
 ## Tests

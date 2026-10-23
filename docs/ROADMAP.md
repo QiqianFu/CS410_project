@@ -1,0 +1,127 @@
+# LinuxLens roadmap and project status
+
+Last updated: October 23, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
+
+This file is the single place for the plan, deadlines, decisions and open tasks. If something
+is decided in chat or on a call, write it here.
+
+## Course deadlines (CS410 Fall 2026)
+
+| Date | Deliverable | Grade weight (of project) | Notes |
+|---|---|---|---|
+| Oct 11 | Proposal on TextData | 5% | **Done.** Submitted text: `deliverables/LinuxLens_Final_Proposal_2026-10-11.txt` |
+| **Nov 22** | Progress report added to the TextData proposal post, tag `#progress` | 5% | Must cover: progress so far, remaining tasks, challenges. Draft: `deliverables/LinuxLens_Progress_Report_DRAFT.txt` |
+| **Dec 10** | Source code + documentation in a repository, link added to TextData | 65% (45% code, 20% docs) | Docs must cover how to *use* the software and how it is *implemented* |
+| **Dec 10** | Tutorial presentation on Illinois Media Space, link added to TextData | 20% | 10% completion and 10% graders testing the software. Then add `#report` to the post |
+
+Every member needs at least **20 hours** of quality work for the whole team to receive the
+same grade. Log your work in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
+
+Full requirement notes: `research/course_requirements.txt`.
+
+## Timeline
+
+| Dates | Phase | Status |
+|---|---|---|
+| Oct 22–28 | 1. Package the pilot into `linuxlens/`, CLI, tests | **Done** |
+| Oct 29–Nov 12 | 2. Retrieval tuning on dev: BM25 (**done**), fusion, optional BGE-M3 | In progress |
+| **by Nov 15** | Internal target: work packages below have a first working version, so the progress report has content | |
+| by Nov 22 | 3. Progress report posted on TextData | Draft ready |
+| Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | Open |
+| Nov 25 | **Freeze all settings** (no more tuning after this) | |
+| Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Open |
+| Dec 1–5 | 6. Documentation | Open |
+| Dec 5–9 | 7. Tutorial slides, script, recording, upload | Open |
+| Dec 10 | Submit links on TextData, add `#report` | |
+
+## Open work packages
+
+Pick one, put your name next to it here (via PR), and open a branch. "Done" means merged with
+tests passing.
+
+### WP1. Fusion tuning (dev only), owner: _unassigned_
+Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
+- Add `scripts/tune_fusion.py` modelled on `scripts/tune_bm25.py`. Grid over `bm25_weight`,
+  `dense_weight`, `rrf_k` and `depth` (`HybridConfig`). Optionally add a score-normalized
+  linear fusion (min-max or z-score) as a fourth mode.
+- Use the same split-half check and pick an interior point of the good region, not the max.
+- Output `results/fusion_tuning.json` and a short `research/Fusion_Tuning.md`. Update
+  `HybridConfig` defaults.
+- It is a valid finding if dense alone is best. Report it honestly.
+
+### WP2. Full-corpus BGE-M3 comparison (optional), owner: _unassigned_
+- Implement an `OllamaEncoder` that satisfies the `Encoder` protocol in `linuxlens/dense.py`.
+  Use the local Ollama `/api/embed` endpoint; see `scripts/try_ollama_bge.py` for working code.
+- Encode all 47,382 documents (expect a few hours) into a separate index directory and compare
+  with MiniLM on dev. Previous reduced-pool trial: `research/BGE_Local_Trial.txt`.
+
+### WP3. Search service, owner: _unassigned_
+- `linuxlens/service.py` with FastAPI: `GET /search?q=&mode=bm25|dense|hybrid&k=10` returns
+  `SearchResponse.to_dict()`, and `GET /health`. Load `SearchEngine` once at startup and call
+  `warmup()`.
+- Add a CLI subcommand `linuxlens serve`. Add tests with FastAPI's `TestClient` and the
+  fake encoder in `tests/conftest.py`.
+
+### WP4. Streamlit UI, owner: _unassigned_ (proposal: interface)
+- `app/streamlit_app.py`: query box, mode selector, and a "compare all three modes" view with
+  side-by-side columns. Show the title linked to unix.stackexchange.com, the excerpt, the score
+  and latency.
+- If the query exactly matches a dev query, mark judged-relevant results. Never do this for holdout.
+- One-command start, e.g. `run.sh`. Graders will test this, so it must work from a clean clone
+  following the README.
+
+### WP5. Failure analysis (dev now, holdout after freeze), owner: _unassigned_
+- Use `results/dev_bm25_tuned.json` (per-query metrics and rankings) to find queries where
+  BM25 wins, dense wins, and fusion helps or hurts.
+- Categories to check: vocabulary mismatch, long posts truncated by the 256-token encoder
+  (28% of posts), command/path-heavy queries.
+- Output `research/Failure_Analysis.md` with examples and counts.
+
+### WP6. Holdout evaluation, owner: coordinator, after Nov 25 freeze
+`linuxlens evaluate --split holdout --allow-holdout --output results/holdout_final.json`, run
+**once**. Then add paired bootstrap CIs (`linuxlens.evaluate.paired_bootstrap`).
+
+### WP7. Documentation, owner: everyone for their module
+README: installation, usage (CLI, service, UI), implementation overview, evaluation results.
+Add `docs/ARCHITECTURE.md`.
+
+### WP8. Tutorial presentation, owner: _unassigned_
+Slides plus a recorded demo: install, build the index, search in the UI, compare modes,
+evaluation results. Upload to Illinois Media Space.
+
+### WP9. Clean-machine install test, owner: _unassigned_
+Follow the README on a fresh machine (ideally Linux or Windows, CPU only). Record time and
+problems, then fix the README.
+
+## Decisions so far (and why)
+
+1. **Corpus and split.** BEIR CQADupStack Unix: 47,382 docs, 1,072 queries, 1,693 positive
+   qrels. Project split (seed 410, grouped so related queries never cross): 214 dev and
+   858 holdout. All tuning is on dev. Holdout is locked in code (`--allow-holdout`).
+2. **Duplicate-notice leakage.** 330 of the 351 posts with a "Possible Duplicate:" notice are
+   relevant documents, and the notice often quotes the query. We strip the notice and keep the
+   body (264 docs); 87 docs fall back to title-only. Published BEIR scores on this subset include
+   this leak, so ours are lower and not directly comparable (e.g., Anserini BM25 flat 0.2749
+   without the fix). Details: `research/BM25_Tuning.md`.
+3. **BM25 settings.** Snowball stemming, compound splitting (`/etc/fstab` becomes `etc fstab`),
+   no stopword removal, title ×3, k1=2.0, b=1.0. This is an interior point of the best region
+   from a 500-config dev grid, not the single best cell, because split-half checks show
+   0.02–0.04 overfitting.
+4. **Dense encoder.** `all-MiniLM-L6-v2` at a pinned revision, 256 tokens, exact inner product.
+   BGE-M3 is optional (WP2). The reduced-pool trial did not favor it.
+5. **Regression baseline.** The package reproduces the October pilot exactly with pilot settings
+   (`results/dev_baseline_pilot_config.json`).
+6. **Repository content.** Raw data, processed JSONL, indexes, embeddings and the model cache are
+   not committed; `linuxlens download` and `linuxlens build-index` regenerate them. Corpus text
+   comes from Stack Exchange posts; do not commit bulk post text.
+
+## Current dev results (214 queries, full corpus)
+
+| mode | nDCG@10 | MRR@10 | Recall@10 | Recall@100 | p95 latency |
+|---|---|---|---|---|---|
+| bm25 | 0.1982 | 0.1845 | 0.2794 | 0.5564 | 0.9 ms |
+| dense | 0.3887 | 0.3666 | 0.5422 | 0.8009 | 10.5 ms |
+| hybrid (equal RRF) | 0.3224 | 0.2894 | 0.4890 | 0.7546 | 11.3 ms |
+
+Pilot (October, for reference): bm25 0.1315, dense 0.3807, hybrid 0.2368.

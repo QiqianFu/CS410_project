@@ -13,13 +13,17 @@ data/processed/
 *.npy
 experiments/bge_m3/batches/
 
-# Third-party text, draft documents and personal screenshots stay local
+# Third-party source copies and document render previews
 research/sources/
+scripts/archive_sources.py
 qa/
+
+# Superseded drafts, non-English material and screenshots stay local.
+# The submitted proposal text and current drafts in deliverables/ are tracked.
 archive/
-deliverables/
-research/course_requirements.txt
-research/WORKSPACE_NOTES.md
+deliverables/*.png
+deliverables/LinuxLens_Research_Report_CN.*
+deliverables/LinuxLens_Submission_Proposal.*
+deliverables/LinuxLens_TextData_Proposal.txt
 scripts/build_documents.py
 scripts/update_submission.py
-scripts/archive_sources.py

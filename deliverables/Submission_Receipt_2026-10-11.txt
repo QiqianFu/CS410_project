@@ -1,0 +1,15 @@
+CS410 Fall 2026 proposal submitted on TextData
+
+Submission: https://textdata.org/submissions/6acc0b04a8567d79c2f72170
+Community: https://textdata.org/community/6a8e5f4ca8567d79c2f60b30
+Submitted by: Qiqian Fu
+Date shown on TextData: October 11, 2026
+Coordinator: Qiqian Fu (qiqianf2)
+Members: Qiqian Fu (qiqianf2); Abuzar Hussain Mohammad (ahm7); Zixuan Ling (zling9)
+
+Shared final submission document: https://docs.google.com/document/d/1uHyOYtbplQsls6sKV4DHMXvbAQROmlVJx6KAs0rlF7s
+Final text snapshot: LinuxLens_Final_Proposal_2026-10-11.txt
+Submission screenshot: TextData_Submission_2026-10-11.png
+
+Verified after saving: full proposal body, member names, coordinator, all five hashtags, and CS410 Fall 2026 community association. The page returned to view mode with Edit available and displayed Submitted by Qiqian Fu on 10/11/2026.
+Earlier October 4–5 local DOCX/PDF files and research notes remain historical drafts; use the shared final document and TextData post as the submitted version.
