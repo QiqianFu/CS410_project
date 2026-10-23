@@ -34,7 +34,8 @@ def evaluate(engine, split: str = "dev", modes=("bm25", "dense", "hybrid"), dept
     Holdout scoring must be requested explicitly: model choices are made on dev only.
     """
     if split == "holdout" and not allow_holdout:
-        raise PermissionError("Holdout evaluation is locked; pass allow_holdout=True once settings are frozen.")
+        raise PermissionError("Holdout evaluation is locked until settings are frozen; "
+                              "pass --allow-holdout (CLI) or allow_holdout=True.")
     queries = data.load_queries()
     qrels = data.load_qrels(split)
     qids = sorted(data.load_split_ids(split))
