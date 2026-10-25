@@ -40,7 +40,7 @@ Full requirement notes: `research/course_requirements.txt`.
 Pick one, put your name next to it here (via PR), and open a branch. "Done" means merged with
 tests passing.
 
-### WP1. Fusion tuning (dev only), owner: _unassigned_
+### WP1. Fusion tuning (dev only), owner: Zixuan Ling
 Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - Add `scripts/tune_fusion.py` modelled on `scripts/tune_bm25.py`. Grid over `bm25_weight`,
   `dense_weight`, `rrf_k` and `depth` (`HybridConfig`). Optionally add a score-normalized
@@ -50,7 +50,7 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
   `HybridConfig` defaults.
 - It is a valid finding if dense alone is best. Report it honestly.
 
-### WP2. Full-corpus BGE-M3 comparison (optional), owner: _unassigned_
+### WP2. Full-corpus BGE-M3 comparison (optional), owner: Zixuan Ling
 - Implement an `OllamaEncoder` that satisfies the `Encoder` protocol in `linuxlens/dense.py`.
   Use the local Ollama `/api/embed` endpoint; see `scripts/try_ollama_bge.py` for working code.
 - Encode all 47,382 documents (expect a few hours) into a separate index directory and compare
