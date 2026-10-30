@@ -54,7 +54,7 @@ def convert_raw() -> None:
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("corpus", "queries"):
         rows = pq.read_table(config.RAW_DIR / f"{name}.parquet").to_pylist()
-        with open(config.PROCESSED_DIR / f"{name}.jsonl", "w") as fh:
+        with open(config.PROCESSED_DIR / f"{name}.jsonl", "w", encoding="utf-8") as fh:
             for row in rows:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -62,7 +62,7 @@ def convert_raw() -> None:
 def _read_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         raise FileNotFoundError(f"{path} is missing; run `linuxlens download` first.")
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh]
 
 
@@ -85,7 +85,7 @@ def load_qrels(split: str) -> dict[str, set[str]]:
     """Return query id -> set of relevant document ids for a project split."""
     _check_split(split)
     qrels: dict[str, set[str]] = defaultdict(set)
-    with open(config.SPLITS_DIR / f"{split}_qrels.tsv") as fh:
+    with open(config.SPLITS_DIR / f"{split}_qrels.tsv", encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             if int(row["score"]) > 0:
                 qrels[row["query-id"]].add(row["corpus-id"])

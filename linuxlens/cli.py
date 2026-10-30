@@ -67,7 +67,7 @@ def _cmd_evaluate(args) -> None:
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Full report written to {out}")
 
 
