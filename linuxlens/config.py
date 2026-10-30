@@ -20,6 +20,7 @@ QRELS_REVISION = "13595a9f221256a9a21e91c8b0fed3563382b6a7"
 SOURCE_URL = "https://unix.stackexchange.com/questions/{doc_id}"
 
 MODES = ("bm25", "dense", "hybrid")
+FUSION_METHODS = ("rrf", "minmax", "zscore")
 
 
 @dataclass
@@ -52,10 +53,21 @@ class DenseConfig:
 
 @dataclass
 class HybridConfig:
+    """How the hybrid mode combines the BM25 and dense branches.
+
+    `method` is "rrf" (reciprocal rank fusion, uses ranks only) or "minmax" / "zscore"
+    (weighted sum of normalized raw scores). The two weights are used by every method;
+    only their ratio changes the ranking. `rrf_k` is used by RRF only.
+    """
     rrf_k: int = 60
     depth: int = 100  # candidates taken from each branch before fusion
     bm25_weight: float = 1.0
     dense_weight: float = 1.0
+    method: str = "rrf"
+
+    def __post_init__(self):
+        if self.method not in FUSION_METHODS:
+            raise ValueError(f"unknown fusion method {self.method!r}; expected one of {FUSION_METHODS}")
 
     def to_dict(self) -> dict:
         return asdict(self)

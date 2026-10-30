@@ -1,11 +1,12 @@
 import math
 
 import numpy as np
+import pytest
 
 from linuxlens.bm25 import BM25Index
-from linuxlens.config import BM25Config
+from linuxlens.config import FUSION_METHODS, BM25Config, HybridConfig
 from linuxlens.evaluate import paired_bootstrap, query_metrics
-from linuxlens.ranking import reciprocal_rank_fusion, top_k
+from linuxlens.ranking import fuse, linear_fusion, normalize, reciprocal_rank_fusion, top_k
 
 
 def test_top_k_breaks_ties_by_doc_id():
@@ -72,3 +73,45 @@ def test_metrics_second_position():
 def test_paired_bootstrap_constant_difference():
     out = paired_bootstrap([0.1, 0.2, 0.3], [0.2, 0.3, 0.4], samples=200)
     assert math.isclose(out["mean_diff"], 0.1) and math.isclose(out["ci95"][0], 0.1)
+
+
+def test_normalize_minmax_zscore_and_constant():
+    x = np.array([1.0, 3.0, 5.0])
+    assert np.allclose(normalize(x, "minmax"), [0.0, 0.5, 1.0])
+    z = normalize(x, "zscore")
+    assert math.isclose(z.mean(), 0.0, abs_tol=1e-12) and math.isclose(z.std(), 1.0)
+    assert not normalize(np.array([2.0, 2.0]), "minmax").any()
+    assert not normalize(np.array([2.0, 2.0]), "zscore").any()
+
+
+def test_linear_fusion_weights_and_ties():
+    ids = np.array(["a", "b", "c"])
+    cands = np.array([0, 1, 2])
+    sparse, dense = np.array([3.0, 1.0, 2.0]), np.array([0.0, 1.0, 0.8])
+    order, _ = linear_fusion(cands, [sparse, dense], ids, weights=[1.0, 1.0])
+    assert list(order) == [2, 0, 1]  # c: 0.5 + 0.8; a and b: 1.0 each, tie broken by id
+    order, _ = linear_fusion(cands, [sparse, dense], ids, weights=[0.0, 1.0])
+    assert list(order) == [1, 2, 0]
+
+
+def test_fuse_rrf_matches_reciprocal_rank_fusion():
+    ids = np.array(["a", "b", "c", "d"])
+    sparse, dense = np.array([4.0, 3.0, 0.0, 1.0]), np.array([0.1, 0.9, 0.8, 0.2])
+    cfg = HybridConfig(depth=3, rrf_k=10, bm25_weight=0.5)
+    expected, _ = reciprocal_rank_fusion([top_k(sparse, ids, 3), top_k(dense, ids, 3)], ids,
+                                         k=10, weights=[0.5, 1.0])
+    assert list(fuse(sparse, dense, ids, cfg)[0]) == list(expected)
+
+
+@pytest.mark.parametrize("method", FUSION_METHODS)
+def test_fuse_zero_bm25_weight_reproduces_dense(method):
+    rng = np.random.default_rng(0)
+    ids = np.array([f"{i:03d}" for i in range(50)])
+    sparse, dense = rng.random(50), rng.random(50)
+    order, _ = fuse(sparse, dense, ids, HybridConfig(method=method, depth=10, bm25_weight=0.0))
+    assert list(order[:10]) == list(top_k(dense, ids, 10))
+
+
+def test_unknown_fusion_method():
+    with pytest.raises(ValueError):
+        HybridConfig(method="magic")

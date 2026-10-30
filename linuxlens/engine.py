@@ -14,7 +14,7 @@ from .bm25 import BM25Index
 from .config import BM25Config, DenseConfig, HybridConfig
 from .dense import DenseIndex, Encoder, fingerprint
 from .preprocess import normalize_title, search_text, snippet
-from .ranking import reciprocal_rank_fusion, top_k
+from .ranking import reciprocal_rank_fusion, fuse, top_k
 
 
 @dataclass
@@ -127,17 +127,21 @@ class SearchEngine:
         if mode == "dense":
             return (*self._branch(self.dense.scores, query, k, "dense", timings), timings)
         if mode == "hybrid":
-            h = self.hybrid
-            sparse_order, _ = self._branch(self.bm25.scores, query, h.depth, "bm25", timings)
-            dense_order, _ = self._branch(self.dense.scores, query, h.depth, "dense", timings)
+            # Branch timings cover scoring; "fusion" covers candidate selection and fusion.
+            sparse = self._timed(self.bm25.scores, query, "bm25", timings)
+            dense = self._timed(self.dense.scores, query, "dense", timings)
             start = time.perf_counter()
-            order, scores = reciprocal_rank_fusion(
-                [sparse_order, dense_order], self.doc_ids, k=h.rrf_k,
-                weights=[h.bm25_weight, h.dense_weight],
-            )
+            order, scores = fuse(sparse, dense, self.doc_ids, self.hybrid)
             timings["fusion"] = (time.perf_counter() - start) * 1000
             return order[:k], scores[:k], timings
         raise ValueError(f"unknown mode {mode!r}; expected one of {config.MODES}")
+
+    @staticmethod
+    def _timed(scorer, query, name, timings):
+        start = time.perf_counter()
+        scores = scorer(query)
+        timings[name] = (time.perf_counter() - start) * 1000
+        return scores
 
     def _branch(self, scorer, query, k, name, timings):
         start = time.perf_counter()

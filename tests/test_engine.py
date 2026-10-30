@@ -1,5 +1,6 @@
 import pytest
 
+from linuxlens.config import FUSION_METHODS, HybridConfig
 from linuxlens.engine import SearchEngine
 
 
@@ -24,6 +25,17 @@ def test_duplicate_notice_not_indexed(engine):
     assert engine.bm25.scores("possible duplicate")[doc4] == 0
     assert engine.bm25.scores("mount usb drive")[doc4] == 0
     assert engine.bm25.scores("thanks")[doc4] > 0
+
+
+@pytest.mark.parametrize("method", FUSION_METHODS)
+def test_hybrid_fusion_methods_roundtrip(tmp_path, corpus, encoder, method):
+    cfg = HybridConfig(method=method, bm25_weight=0.5)
+    built = SearchEngine.build(tmp_path, hybrid_cfg=cfg, encoder=encoder, corpus=corpus, log=lambda *_: None)
+    loaded = SearchEngine.load(tmp_path, encoder=encoder, corpus=corpus)
+    assert loaded.hybrid == cfg
+    a, b = built.search("mount usb drive", "hybrid", 3), loaded.search("mount usb drive", "hybrid", 3)
+    assert a.results[0].doc_id == "1"
+    assert [r.doc_id for r in a.results] == [r.doc_id for r in b.results]
 
 
 def test_unknown_mode(engine):
