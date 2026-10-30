@@ -58,10 +58,14 @@ class HybridConfig:
     `method` is "rrf" (reciprocal rank fusion, uses ranks only) or "minmax" / "zscore"
     (weighted sum of normalized raw scores). The two weights are used by every method;
     only their ratio changes the ranking. `rrf_k` is used by RRF only.
+
+    Defaults chosen on dev queries only (results/fusion_tuning.json). No setting beat dense
+    alone reliably; this is the best smoothed cell that still uses BM25. The proposal-stage
+    setting was equal-weight RRF with rrf_k=60.
     """
-    rrf_k: int = 60
+    rrf_k: int = 1
     depth: int = 100  # candidates taken from each branch before fusion
-    bm25_weight: float = 1.0
+    bm25_weight: float = 0.1
     dense_weight: float = 1.0
     method: str = "rrf"
 

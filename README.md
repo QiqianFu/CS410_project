@@ -9,10 +9,10 @@ retrieval modes on the same corpus:
 |---|---|
 | `bm25` | Okapi BM25 with Snowball stemming and title weighting (tuned on dev) |
 | `dense` | Pinned `all-MiniLM-L6-v2` sentence embeddings, exact inner-product search |
-| `hybrid` | Reciprocal rank fusion (RRF) of the top 100 from each branch |
+| `hybrid` | Weighted RRF of the top 100 from each branch (BM25 weight 0.1, rrf_k 1, tuned on dev) |
 
-> Status (October 2026): core package, CLI, tests and BM25 tuning are done. Fusion tuning, the
-> search service/UI, holdout evaluation and full documentation are in progress.
+> Status (October 2026): core package, CLI, tests, BM25 and fusion tuning are done. The search
+> service/UI, holdout evaluation and full documentation are in progress.
 > **Team members: start with [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).**
 
 ## Quick start
@@ -53,7 +53,7 @@ data/splits/    fixed dev/holdout query ids and qrels
 results/        evaluation reports written by `linuxlens evaluate --output`
 experiments/    October pilot records (reproduced exactly by the package)
 scripts/        pilot, data-audit and dev tuning scripts
-research/       data audit, BM25 tuning/leakage analysis, BGE-M3 trial, proposal-stage notes
+research/       data audit, BM25 and fusion tuning, leakage analysis, BGE-M3 trial, proposal-stage notes
 docs/           roadmap (plan, deadlines, decisions, open tasks) and contribution log
 deliverables/   submitted proposal text, progress report draft, design notes
 ```

@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: October 23, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Last updated: October 30, 2026. Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -25,7 +25,7 @@ Full requirement notes: `research/course_requirements.txt`.
 | Dates | Phase | Status |
 |---|---|---|
 | Oct 22–28 | 1. Package the pilot into `linuxlens/`, CLI, tests | **Done** |
-| Oct 29–Nov 12 | 2. Retrieval tuning on dev: BM25 (**done**), fusion, optional BGE-M3 | In progress |
+| Oct 29–Nov 12 | 2. Retrieval tuning on dev: BM25 (**done**), fusion (**done**), optional BGE-M3 | In progress |
 | **by Nov 15** | Internal target: work packages below have a first working version, so the progress report has content | |
 | by Nov 22 | 3. Progress report posted on TextData | Draft ready |
 | Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | Open |
@@ -49,6 +49,8 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - Output `results/fusion_tuning.json` and a short `research/Fusion_Tuning.md`. Update
   `HybridConfig` defaults.
 - It is a valid finding if dense alone is best. Report it honestly.
+- **Done (Oct 30).** Dense alone is best on dev. Hybrid default is now RRF, BM25 weight 0.1,
+  rrf_k 1. See `research/Fusion_Tuning.md`.
 
 ### WP2. Full-corpus BGE-M3 comparison (optional), owner: Zixuan Ling
 - Implement an `OllamaEncoder` that satisfies the `Encoder` protocol in `linuxlens/dense.py`.
@@ -115,13 +117,20 @@ problems, then fix the README.
 6. **Repository content.** Raw data, processed JSONL, indexes, embeddings and the model cache are
    not committed; `linuxlens download` and `linuxlens build-index` regenerate them. Corpus text
    comes from Stack Exchange posts; do not commit bulk post text.
+7. **Fusion settings.** RRF, BM25 weight 0.1, dense weight 1.0, rrf_k 1, depth 100. No cell in a
+   432-cell dev grid reliably beats dense (best +0.0013 nDCG@10; split-half overfitting
+   0.008–0.009). Details: `research/Fusion_Tuning.md`.
 
 ## Current dev results (214 queries, full corpus)
 
 | mode | nDCG@10 | MRR@10 | Recall@10 | Recall@100 | p95 latency |
 |---|---|---|---|---|---|
-| bm25 | 0.1982 | 0.1845 | 0.2794 | 0.5564 | 0.9 ms |
-| dense | 0.3887 | 0.3666 | 0.5422 | 0.8009 | 10.5 ms |
-| hybrid (equal RRF) | 0.3224 | 0.2894 | 0.4890 | 0.7546 | 11.3 ms |
+| bm25 | 0.1982 | 0.1845 | 0.2794 | 0.5564 | 1.0 ms |
+| dense | 0.3887 | 0.3666 | 0.5422 | 0.8009 | 7.2 ms |
+| hybrid (tuned RRF) | 0.3890 | 0.3668 | 0.5422 | 0.7994 | 7.5 ms |
+| hybrid (equal RRF, before) | 0.3224 | 0.2894 | 0.4890 | 0.7546 | 11.3 ms |
+
+Latency: Windows laptop with CUDA (`results/dev_fusion_tuned.json`); the equal-RRF row is the
+earlier Apple MPS run.
 
 Pilot (October, for reference): bm25 0.1315, dense 0.3807, hybrid 0.2368.

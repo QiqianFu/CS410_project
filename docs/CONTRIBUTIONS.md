@@ -9,3 +9,5 @@ session: date, member, hours, what you did, and the link (commit, PR or file).
 | Oct 22 | Qiqian Fu | | Packaged the pilot into `linuxlens/` with CLI and tests; reproduced pilot rankings exactly | commit "Package LinuxLens retrieval code with CLI and tests" |
 | Oct 22 | Qiqian Fu | | Found and fixed the duplicate-notice label leakage; BM25 tuning on dev | commit "Strip duplicate notices and tune BM25 on dev", `research/BM25_Tuning.md` |
 | Oct 22–23 | Qiqian Fu | | Progress report draft, roadmap, repository setup | `docs/ROADMAP.md` |
+| Oct 30 | Zixuan Ling | 2 | Windows/CUDA setup; fixed UTF-8 file encoding so setup works on Windows; reproduced dev baseline | commit "Read and write data files as UTF-8 so setup works on Windows" |
+| Oct 30 | Zixuan Ling | 4 | WP1: min-max/z-score fusion, 10 tests, 432-cell fusion grid, new hybrid defaults | commits "Add score-normalized linear fusion as a hybrid method", "Tune hybrid fusion on dev"; `research/Fusion_Tuning.md` |

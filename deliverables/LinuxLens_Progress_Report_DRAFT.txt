@@ -1,22 +1,23 @@
-Progress Report (draft, status as of October 22, 2026; update numbers before posting)
+Progress Report (draft, status as of October 30, 2026; update numbers before posting)
 
 #progress
 
 1. Progress made thus far
 
-- Code base: We turned our proposal-stage pilot scripts into a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, reciprocal rank fusion, a search engine and evaluation. A command-line interface supports download, build-index, search and evaluate, and a pytest suite has 28 tests. The package reproduces the pilot's development rankings exactly.
+- Code base: We turned our proposal-stage pilot scripts into a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, reciprocal rank fusion, a search engine and evaluation. A command-line interface supports download, build-index, search and evaluate, and a pytest suite has 38 tests. The package reproduces the pilot's development rankings exactly.
 - Data hygiene: We found that 351 corpus posts begin with a "Possible Duplicate: > <linked title>" notice. 330 of them are relevant documents, and the quoted title is often the query itself, so the notice leaks the relevance label. Published BEIR scores on this subset include this leakage. We now strip only the notice, by matching quoted titles against known question titles, and keep the post body. Notices that cannot be delimited (87) fall back to title-only indexing.
 - BM25 tuning (development queries only): We searched 500 settings of tokenization (stemming, stopwords, splitting paths such as /etc/fstab), title weighting, k1 and b. To reduce overfitting, we chose a configuration from the middle of the best-performing region rather than the single best cell.
+- Fusion tuning (development queries only): We compared RRF with min-max and z-score score fusion over 432 settings of BM25 weight, RRF constant and candidate depth. No setting reliably beat dense retrieval alone. Hybrid now uses RRF with a BM25 weight of 0.1, which matches dense.
 - Current development results (214 queries, full 47,382-document corpus):
   BM25 nDCG@10 0.198 (pilot 0.131), Recall@100 0.556
   Dense (MiniLM) nDCG@10 0.389, Recall@100 0.801
-  Hybrid (equal-weight RRF) nDCG@10 0.322
+  Hybrid (tuned RRF) nDCG@10 0.389 (equal-weight RRF: 0.322)
   Query latency is under 12 ms at p95 on a laptop.
 - The 858 holdout queries have not been scored. Holdout evaluation is locked in code until settings are frozen.
 
 2. Remaining tasks
 
-- Tune fusion weights and candidate depth on development queries. Optionally compare a second encoder (BGE-M3) on the full corpus.
+- Optionally compare a second encoder (BGE-M3) on the full corpus.
 - Build the search service and the Streamlit interface: query box, mode selection, side-by-side comparison, excerpts, source links and latency.
 - Freeze all settings, then evaluate once on the holdout queries (nDCG@10, MRR@10, Recall@10/100, latency) with paired bootstrap confidence intervals.
 - Run failure analysis on vocabulary mismatch, long posts truncated by the encoder, and queries where fusion helps or hurts.
@@ -25,6 +26,6 @@ Progress Report (draft, status as of October 22, 2026; update numbers before pos
 3. Challenges / issues
 
 - Label leakage from duplicate notices, described above. Removing it lowers absolute scores, so our numbers are not directly comparable to BEIR leaderboards. We document this rather than report inflated scores.
-- Fusion does not yet beat dense retrieval, because BM25 is much weaker on these short question-title queries. We will investigate weighted fusion rather than assume hybrid is better.
+- Fusion does not beat dense retrieval, even after tuning. We report this rather than assume hybrid is better.
 - About 28% of posts exceed the encoder's 256-token limit, so long posts are truncated. Passage-level scoring is a possible mitigation if time allows.
 - Small development set: with 214 queries, gains of about 0.02-0.04 nDCG@10 are within tuning noise, so we use split-half checks before adopting changes.
