@@ -11,8 +11,8 @@ retrieval modes on the same corpus:
 | `dense` | Pinned `all-MiniLM-L6-v2` sentence embeddings, exact inner-product search |
 | `hybrid` | Weighted RRF of the top 100 from each branch (BM25 weight 0.1, rrf_k 1, tuned on dev) |
 
-> Status (October 2026): core package, CLI, tests, BM25 and fusion tuning are done. The search
-> service/UI, holdout evaluation and full documentation are in progress.
+> Status (November 2026): core package, CLI, tests, BM25 and fusion tuning, the search service
+> and the web UI are in place. Holdout evaluation and full documentation are in progress.
 > **Team members: start with [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).**
 
 ## Quick start
@@ -29,6 +29,62 @@ python3 -m venv .venv
 
 Indexes are written to `indexes/` (override with `--index-dir` or `LINUXLENS_INDEX_DIR`).
 Dense embeddings are only re-encoded when the model settings or indexed text change.
+
+On Windows, replace `.venv/bin/` with `.venv\Scripts\` (e.g. `.venv\Scripts\linuxlens.exe`), or run
+`python -m linuxlens ...` inside an activated venv.
+
+## Web UI and search service
+
+### One-command start
+
+```bash
+./run.sh
+```
+
+Then open <http://localhost:8501>. The script is safe to re-run: it creates `.venv` if missing,
+installs the requirements, downloads the data, builds the index if `indexes/` is empty, and starts
+the Streamlit app. Requirements: Python 3.10+ on your `PATH` (`python3` or `python`). The first run
+downloads PyTorch and builds the index, so expect it to take a while; later runs start in seconds.
+
+To run the full architecture (UI backed by the HTTP search service), use:
+
+```bash
+./run.sh --service
+```
+
+This starts `linuxlens serve` in the background (port 8000, or `LINUXLENS_PORT`), waits until
+`/health` answers, starts the UI with `LINUXLENS_API_URL` pointing at it, and stops the service when
+you quit the UI. Plain `./run.sh` skips the service and loads the engine inside the UI process.
+
+On Windows, run it from Git Bash or WSL (`bash run.sh`). Without bash, do the Quick start steps
+above and then:
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
+The UI has a query box, a mode selector (`bm25`, `dense`, `hybrid`) and a **Compare all three** view
+that shows the three result lists side by side. Each result shows the title (linked to
+unix.stackexchange.com), an excerpt, the score, and the per-mode latency. If the query text exactly
+matches a **dev** query (ignoring case and extra spaces), the page says so and marks documents that
+are judged relevant with a ✅. Holdout labels are never loaded by the UI.
+
+### Search service (HTTP API)
+
+```bash
+linuxlens serve                       # http://127.0.0.1:8000  (--host, --port to change)
+curl "http://127.0.0.1:8000/search?q=mount+usb+drive&mode=hybrid&k=5"
+curl http://127.0.0.1:8000/health
+```
+
+| Endpoint | Description |
+|---|---|
+| `GET /search?q=&mode=&k=` | `mode` is `bm25`, `dense` or `hybrid` (default `hybrid`); `k` is 1–100 (default 10). Returns the ranked results with title, snippet, score, URL and latency as JSON. Invalid input returns HTTP 422. |
+| `GET /health` | Service status, number of indexed documents and the available modes. |
+
+Interactive API docs are served at <http://127.0.0.1:8000/docs>. The engine and model load once at
+startup. By default the UI loads the engine itself and does not need the service; to make the UI
+call a running service instead, set `LINUXLENS_API_URL=http://127.0.0.1:8000` before starting it.
 
 ## Evaluation protocol
 
@@ -47,7 +103,9 @@ comparable with, published BEIR numbers. See `research/BM25_Tuning.md`.
 ## Layout
 
 ```
-linuxlens/      package: data, preprocess, bm25, dense, ranking, engine, evaluate, cli
+linuxlens/      package: data, preprocess, bm25, dense, ranking, engine, evaluate, service, cli
+app/            Streamlit web UI (streamlit_app.py)
+run.sh          one-command start for the web UI
 tests/          pytest unit tests (synthetic corpus, no model download)
 data/splits/    fixed dev/holdout query ids and qrels
 results/        evaluation reports written by `linuxlens evaluate --output`
@@ -63,6 +121,9 @@ deliverables/   submitted proposal text, progress report draft, design notes
 ```bash
 .venv/bin/python -m pytest
 ```
+
+The tests also cover the search service (`tests/test_service.py`) and the UI (`tests/test_app.py`).
+They need `fastapi`, `httpx` and `streamlit`, which are in `requirements.txt`.
 
 ## Data and licensing
 

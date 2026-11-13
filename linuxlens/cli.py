@@ -1,4 +1,4 @@
-"""Command-line interface: `linuxlens {download,build-index,search,evaluate}`."""
+"""Command-line interface: `linuxlens {download,build-index,search,evaluate,serve}`."""
 from __future__ import annotations
 
 import argparse
@@ -28,8 +28,8 @@ def _cmd_build(args) -> None:
         bm25_cfg=BM25Config(k1=args.k1, b=args.b, stopwords=args.stopwords, stem=args.stem,
                             split_compounds=args.split_compounds, title_weight=args.title_weight),
         dense_cfg=DenseConfig(model=args.model, revision=args.revision, max_tokens=args.max_tokens),
-        hybrid_cfg=HybridConfig(rrf_k=args.rrf_k, depth=args.depth, bm25_weight=args.bm25_weight,
-                                dense_weight=args.dense_weight, method=args.fusion),
+        hybrid_cfg=HybridConfig(rrf_k=args.rrf_k, depth=args.depth,
+                                bm25_weight=args.bm25_weight, dense_weight=args.dense_weight),
     )
     print(f"Index written to {args.index_dir}")
 
@@ -67,8 +67,18 @@ def _cmd_evaluate(args) -> None:
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
         print(f"Full report written to {out}")
+
+
+def _cmd_serve(args) -> None:
+    import uvicorn
+
+    from .engine import SearchEngine
+    from .service import create_app
+
+    engine = SearchEngine.load(Path(args.index_dir))  # fail fast with a clear error if no index
+    uvicorn.run(create_app(engine), host=args.host, port=args.port)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -97,7 +107,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--depth", type=int, default=hy.depth)
     p.add_argument("--bm25-weight", type=float, default=hy.bm25_weight)
     p.add_argument("--dense-weight", type=float, default=hy.dense_weight)
-    p.add_argument("--fusion", choices=config.FUSION_METHODS, default=hy.method, help="hybrid fusion method (default: %(default)s)")
     p.set_defaults(func=_cmd_build)
 
     p = sub.add_parser("search", help="run one query")
@@ -115,6 +124,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="required for --split holdout; use only after settings are frozen")
     p.add_argument("--output", help="write metrics, per-query scores and rankings to this JSON file")
     p.set_defaults(func=_cmd_evaluate)
+
+    p = sub.add_parser("serve", help="run the HTTP search service (GET /search, GET /health)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=_cmd_serve)
     return parser
 
 
