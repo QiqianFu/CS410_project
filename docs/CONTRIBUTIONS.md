@@ -11,3 +11,6 @@ session: date, member, hours, what you did, and the link (commit, PR or file).
 | Oct 22–23 | Qiqian Fu | | Progress report draft, roadmap, repository setup | `docs/ROADMAP.md` |
 | Oct 30 | Zixuan Ling | 2 | Windows/CUDA setup; fixed UTF-8 file encoding so setup works on Windows; reproduced dev baseline | commit "Read and write data files as UTF-8 so setup works on Windows" |
 | Oct 30 | Zixuan Ling | 4 | WP1: min-max/z-score fusion, 10 tests, 432-cell fusion grid, new hybrid defaults | commits "Add score-normalized linear fusion as a hybrid method", "Tune hybrid fusion on dev"; `research/Fusion_Tuning.md` |
+| Nov 12 | Abuzar Hussain Mohammad | 5 | WP3 and tests | commits "WP3 and WP4 implementation" |
+| Nov 12 | Abuzar Hussain Mohammad | 5 | WP4 and testing web app with different queries | commits "WP3 and WP4 implementation" |
+| Nov 12 | Abuzar Hussain Mohammad | 1 | update readme and cleanup | commits "WP3 and WP4 implementation" |
