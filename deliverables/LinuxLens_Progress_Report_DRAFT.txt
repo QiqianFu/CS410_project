@@ -1,31 +1,34 @@
-Progress Report (draft, status as of October 30, 2026; update numbers before posting)
+Progress Report (status as of November 14, 2026)
 
 #progress
 
 1. Progress made thus far
 
-- Code base: We turned our proposal-stage pilot scripts into a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, reciprocal rank fusion, a search engine and evaluation. A command-line interface supports download, build-index, search and evaluate, and a pytest suite has 38 tests. The package reproduces the pilot's development rankings exactly.
-- Data hygiene: We found that 351 corpus posts begin with a "Possible Duplicate: > <linked title>" notice. 330 of them are relevant documents, and the quoted title is often the query itself, so the notice leaks the relevance label. Published BEIR scores on this subset include this leakage. We now strip only the notice, by matching quoted titles against known question titles, and keep the post body. Notices that cannot be delimited (87) fall back to title-only indexing.
-- BM25 tuning (development queries only): We searched 500 settings of tokenization (stemming, stopwords, splitting paths such as /etc/fstab), title weighting, k1 and b. To reduce overfitting, we chose a configuration from the middle of the best-performing region rather than the single best cell.
-- Fusion tuning (development queries only): We compared RRF with min-max and z-score score fusion over 432 settings of BM25 weight, RRF constant and candidate depth. No setting reliably beat dense retrieval alone. Hybrid now uses RRF with a BM25 weight of 0.1, which matches dense.
+- Code base: Our pilot scripts are now a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, hybrid fusion, a search engine and evaluation. The command-line interface supports download, build-index, search, evaluate and serve. A pytest suite of 54 tests covers the retrieval code, the search service and the web UI, using a synthetic corpus, so it runs without downloads. The code also runs on Windows.
+- Data hygiene: 351 corpus posts begin with a "Possible Duplicate: > <linked title>" notice. 330 of these posts are relevant documents, and the quoted title is often the query itself, so the notice leaks the relevance label. Published BEIR scores on this subset include this leakage. We strip only the notice, by matching quoted titles against known question titles, and keep the post body. The 87 notices that cannot be delimited fall back to title-only indexing.
+- BM25 tuning (development queries only): We searched 500 settings of tokenization (stemming, stopwords, splitting paths such as /etc/fstab), title weighting, k1 and b. Development nDCG@10 rose from 0.131 to 0.198. To limit overfitting, we chose a setting from the middle of the best-performing region, checked with split-half validation.
+- Fusion tuning (development queries only): We compared reciprocal rank fusion with min-max and z-score score fusion over 432 settings of BM25 weight, RRF constant and candidate depth. No setting reliably beat dense retrieval alone; the paired bootstrap difference is +0.0003 nDCG@10, 95% CI [-0.0002, +0.0009]. Hybrid now uses RRF with a BM25 weight of 0.1, which matches dense, up from 0.322 for equal-weight RRF.
+- Search service and web UI: A FastAPI service (GET /search, GET /health) and a Streamlit interface are complete. The interface has a query box, mode selection and a side-by-side comparison of all three modes. Each result shows a source link, excerpt, score and latency. For development queries, judged-relevant results are marked. One command (run.sh) sets up the environment, downloads the data, builds the index and starts the UI. An optional flag runs the UI through the HTTP service instead.
 - Current development results (214 queries, full 47,382-document corpus):
-  BM25 nDCG@10 0.198 (pilot 0.131), Recall@100 0.556
-  Dense (MiniLM) nDCG@10 0.389, Recall@100 0.801
-  Hybrid (tuned RRF) nDCG@10 0.389 (equal-weight RRF: 0.322)
-  Query latency is under 12 ms at p95 on a laptop.
-- The 858 holdout queries have not been scored. Holdout evaluation is locked in code until settings are frozen.
+  BM25: nDCG@10 0.198, MRR@10 0.185, Recall@100 0.556
+  Dense (MiniLM): nDCG@10 0.389, MRR@10 0.367, Recall@100 0.801
+  Hybrid (tuned RRF): nDCG@10 0.389, MRR@10 0.367, Recall@100 0.799
+  Median query latency is under 6 ms, and p95 is under 8 ms, on a laptop.
+- The 858 holdout queries have not been scored. Holdout evaluation is locked in code until all settings are frozen.
 
 2. Remaining tasks
 
-- Optionally compare a second encoder (BGE-M3) on the full corpus.
-- Build the search service and the Streamlit interface: query box, mode selection, side-by-side comparison, excerpts, source links and latency.
-- Freeze all settings, then evaluate once on the holdout queries (nDCG@10, MRR@10, Recall@10/100, latency) with paired bootstrap confidence intervals.
-- Run failure analysis on vocabulary mismatch, long posts truncated by the encoder, and queries where fusion helps or hurts.
-- Write documentation covering usage and implementation, publish the public GitHub repository, and record the tutorial presentation.
+- Freeze all settings (planned for Nov 25), then evaluate once on the holdout queries (nDCG@10, MRR@10, Recall@10/100, latency) with paired bootstrap confidence intervals.
+- Failure analysis covering vocabulary mismatch, long posts truncated by the encoder, and queries where BM25 and dense retrieval disagree.
+- Optional: compare a second encoder (BGE-M3) on the full corpus.
+- Documentation of how the software is implemented (architecture, modules, data processing, fusion and evaluation methods, final results), alongside the existing usage guide.
+- Test installation from a clean machine on macOS, Linux and Windows, and fix minor interface and command-line issues.
+- Make the repository public, record the tutorial presentation, and add both links to this post.
 
 3. Challenges / issues
 
-- Label leakage from duplicate notices, described above. Removing it lowers absolute scores, so our numbers are not directly comparable to BEIR leaderboards. We document this rather than report inflated scores.
-- Fusion does not beat dense retrieval, even after tuning. We report this rather than assume hybrid is better.
+- Label leakage from duplicate notices, described above. Removing it lowers absolute scores, so our numbers are not directly comparable to BEIR leaderboards. We report the leak-free numbers.
+- Fusion does not beat dense retrieval, even after tuning, because BM25 is much weaker on these short question-title queries. We report this finding rather than assume hybrid retrieval is better.
 - About 28% of posts exceed the encoder's 256-token limit, so long posts are truncated. Passage-level scoring is a possible mitigation if time allows.
-- Small development set: with 214 queries, gains of about 0.02-0.04 nDCG@10 are within tuning noise, so we use split-half checks before adopting changes.
+- With only 214 development queries, gains of 0.01-0.04 nDCG@10 are within tuning noise. We therefore use split-half checks and bootstrap intervals before adopting changes.
+- The first run downloads PyTorch and encodes 47,382 documents, which can take a while on CPU-only machines. We will document expected setup times so graders can test the software smoothly.
