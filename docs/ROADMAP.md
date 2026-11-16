@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: October 30, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Last updated: November 15, 2026. Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -25,7 +25,7 @@ Full requirement notes: `research/course_requirements.txt`.
 | Dates | Phase | Status |
 |---|---|---|
 | Oct 22–28 | 1. Package the pilot into `linuxlens/`, CLI, tests | **Done** |
-| Oct 29–Nov 12 | 2. Retrieval tuning on dev: BM25 (**done**), fusion (**done**), optional BGE-M3 | In progress |
+| Oct 29–Nov 15 | 2. Retrieval tuning on dev: BM25, fusion, BGE-M3 comparison | **Done** |
 | **by Nov 15** | Internal target: work packages below have a first working version, so the progress report has content | |
 | by Nov 22 | 3. Progress report posted on TextData | Draft ready |
 | Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | Open |
@@ -57,6 +57,9 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
   Use the local Ollama `/api/embed` endpoint; see `scripts/try_ollama_bge.py` for working code.
 - Encode all 47,382 documents (expect a few hours) into a separate index directory and compare
   with MiniLM on dev. Previous reduced-pool trial: `research/BGE_Local_Trial.txt`.
+- **Done (Nov 15).** BGE-M3 trails MiniLM on dev. Dense nDCG@10: 0.320 vs 0.389. Both the Ollama
+  and Sentence Transformers builds give the same result. MiniLM remains the default. Details in
+  `research/BGE_Full_Corpus.md`.
 
 ### WP3. Search service, owner: Abuzar Hussain Mohammad
 - `linuxlens/service.py` with FastAPI: `GET /search?q=&mode=bm25|dense|hybrid&k=10` returns
@@ -73,12 +76,14 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - One-command start, e.g. `run.sh`. Graders will test this, so it must work from a clean clone
   following the README.
 
-### WP5. Failure analysis (dev now, holdout after freeze), owner: _unassigned_
+### WP5. Failure analysis (dev now, holdout after freeze), owner: Zixuan Ling
 - Use `results/dev_bm25_tuned.json` (per-query metrics and rankings) to find queries where
   BM25 wins, dense wins, and fusion helps or hurts.
 - Categories to check: vocabulary mismatch, long posts truncated by the 256-token encoder
   (28% of posts), command/path-heavy queries.
 - Output `research/Failure_Analysis.md` with examples and counts.
+- **Dev part done (Nov 15).** See `research/Failure_Analysis.md`. For the holdout part, rerun
+  `scripts/analyze_failures.py` on the holdout report after the freeze.
 
 ### WP6. Holdout evaluation, owner: coordinator, after Nov 25 freeze
 `linuxlens evaluate --split holdout --allow-holdout --output results/holdout_final.json`, run
@@ -110,8 +115,9 @@ problems, then fix the README.
    no stopword removal, title ×3, k1=2.0, b=1.0. This is an interior point of the best region
    from a 500-config dev grid, not the single best cell, because split-half checks show
    0.02–0.04 overfitting.
-4. **Dense encoder.** `all-MiniLM-L6-v2` at a pinned revision, 256 tokens, exact inner product.
-   BGE-M3 is optional (WP2). The reduced-pool trial did not favor it.
+4. **Dense encoder.** `all-MiniLM-L6-v2`, pinned revision. 256 tokens, exact inner product.
+   BGE-M3 on the full corpus ran 0.068 nDCG@10 lower on dev (WP2). Keeping MiniLM. Full details in
+   `research/BGE_Full_Corpus.md`.
 5. **Regression baseline.** The package reproduces the October pilot exactly with pilot settings
    (`results/dev_baseline_pilot_config.json`).
 6. **Repository content.** Raw data, processed JSONL, indexes, embeddings and the model cache are

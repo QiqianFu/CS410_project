@@ -19,17 +19,25 @@ def _cmd_download(args) -> None:
     print(f"Converted corpus and queries to {config.PROCESSED_DIR}")
 
 
+def _dense_config(args):
+    from .config import DenseConfig
+    from .dense import default_revision
+
+    return DenseConfig(model=args.model, revision=args.revision or default_revision(args.model),
+                       max_tokens=args.max_tokens, batch_size=args.batch_size)
+
+
 def _cmd_build(args) -> None:
-    from .config import BM25Config, DenseConfig, HybridConfig
+    from .config import BM25Config, HybridConfig
     from .engine import SearchEngine
 
     SearchEngine.build(
         Path(args.index_dir),
         bm25_cfg=BM25Config(k1=args.k1, b=args.b, stopwords=args.stopwords, stem=args.stem,
                             split_compounds=args.split_compounds, title_weight=args.title_weight),
-        dense_cfg=DenseConfig(model=args.model, revision=args.revision, max_tokens=args.max_tokens),
-        hybrid_cfg=HybridConfig(rrf_k=args.rrf_k, depth=args.depth,
-                                bm25_weight=args.bm25_weight, dense_weight=args.dense_weight),
+        dense_cfg=_dense_config(args),
+        hybrid_cfg=HybridConfig(rrf_k=args.rrf_k, depth=args.depth, bm25_weight=args.bm25_weight,
+                                dense_weight=args.dense_weight, method=args.fusion),
     )
     print(f"Index written to {args.index_dir}")
 
@@ -67,7 +75,7 @@ def _cmd_evaluate(args) -> None:
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Full report written to {out}")
 
 
@@ -100,13 +108,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stem", action=argparse.BooleanOptionalAction, default=bm.stem)
     p.add_argument("--split-compounds", action=argparse.BooleanOptionalAction, default=bm.split_compounds)
     p.add_argument("--title-weight", type=int, default=bm.title_weight)
-    p.add_argument("--model", default=de.model)
-    p.add_argument("--revision", default=de.revision)
+    p.add_argument("--model", default=de.model,
+                   help="Sentence Transformers model, or ollama:<name> for a local Ollama model")
+    p.add_argument("--revision", default=None,
+                   help="Hugging Face commit or Ollama digest to pin (default: the recorded MiniLM "
+                        "commit, or the local digest for ollama: models)")
     p.add_argument("--max-tokens", type=int, default=de.max_tokens)
+    p.add_argument("--batch-size", type=int, default=de.batch_size, help="texts per encoding batch")
     p.add_argument("--rrf-k", type=int, default=hy.rrf_k)
     p.add_argument("--depth", type=int, default=hy.depth)
     p.add_argument("--bm25-weight", type=float, default=hy.bm25_weight)
     p.add_argument("--dense-weight", type=float, default=hy.dense_weight)
+    p.add_argument("--fusion", choices=config.FUSION_METHODS, default=hy.method,
+                   help="hybrid fusion method (default: %(default)s)")
     p.set_defaults(func=_cmd_build)
 
     p = sub.add_parser("search", help="run one query")
@@ -136,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         args.func(args)
-    except (FileNotFoundError, PermissionError, ValueError) as exc:
+    except (FileNotFoundError, PermissionError, ValueError, ConnectionError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     return 0

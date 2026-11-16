@@ -1,0 +1,122 @@
+{
+  "split": "dev",
+  "n_queries": 214,
+  "report": "results/dev_fusion_tuned.json",
+  "corpus_share_over_limit": 0.2841374361571905,
+  "outcomes": {
+    "both": 53,
+    "dense_only": 73,
+    "bm25_only": 13,
+    "neither": 75,
+    "neither_none_in_top_100": 32
+  },
+  "best_of_two_nDCG@10": 0.42578930318363045,
+  "dense_nDCG@10": 0.38871014020484934,
+  "overlap": {
+    "below 1/3": {
+      "pairs": 148,
+      "bm25_top10": 3,
+      "dense_top10": 34
+    },
+    "1/3 to 2/3": {
+      "pairs": 132,
+      "bm25_top10": 36,
+      "dense_top10": 71
+    },
+    "2/3 or more": {
+      "pairs": 53,
+      "bm25_top10": 33,
+      "dense_top10": 44
+    }
+  },
+  "length": {
+    "pairs": 333,
+    "over_limit": 45,
+    "dense_top10_over_limit": 15,
+    "dense_top10_within_limit": 134,
+    "within_limit": 288,
+    "other_top10_over_limit": 19
+  },
+  "title_only": {
+    "pairs": 20,
+    "bm25_top10": 1,
+    "dense_top10": 5
+  },
+  "command_style": {
+    "command-style": {
+      "queries": 87,
+      "bm25_better": 10,
+      "dense_better": 42
+    },
+    "other": {
+      "queries": 127,
+      "bm25_better": 13,
+      "dense_better": 54
+    }
+  },
+  "tuned_fusion_vs_dense": {
+    "up": 4,
+    "down": 3,
+    "up_with_bm25_top10": 4,
+    "down_without_bm25_top10": 3
+  },
+  "equal_rrf_vs_dense": {
+    "up": 37,
+    "down": 69,
+    "up_with_bm25_top10": 26,
+    "down_without_bm25_top10": 59
+  },
+  "reasons": {
+    "same problem, different wording": {
+      "none in top 100": 13,
+      "rank 11-100": 32
+    },
+    "different question, same answer": {
+      "none in top 100": 7,
+      "rank 11-100": 6
+    },
+    "general vs. specific question": {
+      "none in top 100": 5,
+      "rank 11-100": 2
+    },
+    "vague query title": {
+      "none in top 100": 4,
+      "rank 11-100": 1
+    },
+    "relevant post indexed as title only": {
+      "none in top 100": 3,
+      "rank 11-100": 2
+    }
+  },
+  "reason_agreement": 65,
+  "relevance_check": {
+    "queries": 50,
+    "results": 150,
+    "grade_agreement": 128,
+    "by labels": {
+      "results": 26,
+      "queries_with_one_in_top3": 25,
+      "first_result": 17
+    },
+    "same question": {
+      "results": 23,
+      "queries_with_one_in_top3": 21,
+      "first_result": 14
+    },
+    "same or closely related": {
+      "results": 87,
+      "queries_with_one_in_top3": 46,
+      "first_result": 39
+    },
+    "labeled_by_grade": {
+      "2": 18,
+      "1": 8
+    },
+    "unlabeled_by_grade": {
+      "1": 56,
+      "0": 63,
+      "2": 5
+    },
+    "all_queries_with_labeled_in_top3": 86
+  }
+}

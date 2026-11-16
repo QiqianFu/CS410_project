@@ -14,3 +14,5 @@ session: date, member, hours, what you did, and the link (commit, PR or file).
 | Nov 12 | Abuzar Hussain Mohammad | 5 | WP3 and tests | commits "WP3 and WP4 implementation" |
 | Nov 12 | Abuzar Hussain Mohammad | 5 | WP4 and testing web app with different queries | commits "WP3 and WP4 implementation" |
 | Nov 12 | Abuzar Hussain Mohammad | 1 | update readme and cleanup | commits "WP3 and WP4 implementation" |
+| Nov 15 | Zixuan Ling | 4 | WP2: Ollama encoder backend with checkpointed encoding, 12 tests; full-corpus BGE-M3 comparison (Sentence Transformers and Ollama) and a fusion grid on the BGE-M3 index; restored the `--fusion` flag and UTF-8 report encoding in the CLI | commit "Add Ollama encoder, full-corpus BGE-M3 comparison and dev failure analysis"; `research/BGE_Full_Corpus.md` |
+| Nov 15 | Zixuan Ling | 4 | WP5 (dev): failure analysis script, word-overlap and length breakdown, reason labels for 75 failed queries, relevance check of 150 top-3 results | `scripts/analyze_failures.py`, `research/Failure_Analysis.md` |
