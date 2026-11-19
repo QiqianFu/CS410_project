@@ -1,14 +1,16 @@
-Progress Report (status as of November 14, 2026)
+Progress Report (status as of November 19, 2026)
 
 #progress
 
 1. Progress made thus far
 
-- Code base: Our pilot scripts are now a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, hybrid fusion, a search engine and evaluation. The command-line interface supports download, build-index, search, evaluate and serve. A pytest suite of 54 tests covers the retrieval code, the search service and the web UI, using a synthetic corpus, so it runs without downloads. The code also runs on Windows.
+- Code base: Our pilot scripts are now a Python package, linuxlens. It has modules for data loading, preprocessing, BM25, dense retrieval, hybrid fusion, a search engine and evaluation. The command-line interface supports download, build-index, search, evaluate and serve. A pytest suite of 66 tests covers the retrieval code, both encoder backends, the search service and the web UI, using a synthetic corpus, so it runs without downloads. The code also runs on Windows.
 - Data hygiene: 351 corpus posts begin with a "Possible Duplicate: > <linked title>" notice. 330 of these posts are relevant documents, and the quoted title is often the query itself, so the notice leaks the relevance label. Published BEIR scores on this subset include this leakage. We strip only the notice, by matching quoted titles against known question titles, and keep the post body. The 87 notices that cannot be delimited fall back to title-only indexing.
 - BM25 tuning (development queries only): We searched 500 settings of tokenization (stemming, stopwords, splitting paths such as /etc/fstab), title weighting, k1 and b. Development nDCG@10 rose from 0.131 to 0.198. To limit overfitting, we chose a setting from the middle of the best-performing region, checked with split-half validation.
 - Fusion tuning (development queries only): We compared reciprocal rank fusion with min-max and z-score score fusion over 432 settings of BM25 weight, RRF constant and candidate depth. No setting reliably beat dense retrieval alone; the paired bootstrap difference is +0.0003 nDCG@10, 95% CI [-0.0002, +0.0009]. Hybrid now uses RRF with a BM25 weight of 0.1, which matches dense, up from 0.322 for equal-weight RRF.
 - Search service and web UI: A FastAPI service (GET /search, GET /health) and a Streamlit interface are complete. The interface has a query box, mode selection and a side-by-side comparison of all three modes. Each result shows a source link, excerpt, score and latency. For development queries, judged-relevant results are marked. One command (run.sh) sets up the environment, downloads the data, builds the index and starts the UI. An optional flag runs the UI through the HTTP service instead.
+- Second encoder: We added an Ollama encoder backend and compared BGE-M3 with MiniLM on the full corpus. BGE-M3 is lower on development queries (dense nDCG@10 0.320 vs 0.389, difference -0.068, 95% CI [-0.112, -0.026]), so MiniLM remains the default encoder.
+- Failure analysis (development queries): Dense finds a relevant post in the top 10 for 126 of 214 queries and BM25 for 66; neither does for 75. The main factor is word overlap: when a query shares less than a third of its content words with the relevant post, BM25 retrieves 2% of those posts and dense 23%. Post length and command-style queries matter little. We labeled the reasons for the 75 failures (mostly the same problem in different wording) and manually checked 150 top-3 results, which showed that some unlabeled results are genuinely relevant.
 - Current development results (214 queries, full 47,382-document corpus):
   BM25: nDCG@10 0.198, MRR@10 0.185, Recall@100 0.556
   Dense (MiniLM): nDCG@10 0.389, MRR@10 0.367, Recall@100 0.801
@@ -18,17 +20,16 @@ Progress Report (status as of November 14, 2026)
 
 2. Remaining tasks
 
-- Freeze all settings (planned for Nov 25), then evaluate once on the holdout queries (nDCG@10, MRR@10, Recall@10/100, latency) with paired bootstrap confidence intervals.
-- Failure analysis covering vocabulary mismatch, long posts truncated by the encoder, and queries where BM25 and dense retrieval disagree.
-- Optional: compare a second encoder (BGE-M3) on the full corpus.
+- Freeze all settings (planned for Nov 25), then evaluate once on the holdout queries (nDCG@10, MRR@10, Recall@10/100, latency) with paired bootstrap confidence intervals, and repeat the failure analysis on the holdout results.
 - Documentation of how the software is implemented (architecture, modules, data processing, fusion and evaluation methods, final results), alongside the existing usage guide.
-- Test installation from a clean machine on macOS, Linux and Windows, and fix minor interface and command-line issues.
+- Test installation from a clean machine on macOS, Linux and Windows, and fix minor interface issues.
 - Make the repository public, record the tutorial presentation, and add both links to this post.
 
 3. Challenges / issues
 
 - Label leakage from duplicate notices, described above. Removing it lowers absolute scores, so our numbers are not directly comparable to BEIR leaderboards. We report the leak-free numbers.
-- Fusion does not beat dense retrieval, even after tuning, because BM25 is much weaker on these short question-title queries. We report this finding rather than assume hybrid retrieval is better.
-- About 28% of posts exceed the encoder's 256-token limit, so long posts are truncated. Passage-level scoring is a possible mitigation if time allows.
+- Fusion does not beat dense retrieval, even after tuning, because BM25 is much weaker on these short question-title queries. Even choosing the better of BM25 and dense for each query would add at most 0.037 nDCG@10. We report this finding rather than assume hybrid retrieval is better.
+- About 28% of posts exceed the encoder's 256-token limit, so long posts are truncated. Only 13.5% of relevant posts are that long, so passage-level scoring would help a limited number of queries.
+- The relevance labels are incomplete: some unlabeled results ask the same question as the query, so all methods are somewhat underestimated.
 - With only 214 development queries, gains of 0.01-0.04 nDCG@10 are within tuning noise. We therefore use split-half checks and bootstrap intervals before adopting changes.
 - The first run downloads PyTorch and encodes 47,382 documents, which can take a while on CPU-only machines. We will document expected setup times so graders can test the software smoothly.
