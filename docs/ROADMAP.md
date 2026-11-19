@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: November 15, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Last updated: November 19, 2026. Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -10,8 +10,9 @@ is decided in chat or on a call, write it here.
 
 | Date | Deliverable | Grade weight (of project) | Notes |
 |---|---|---|---|
+| Sep 20 | Project idea pitch on TextData | 5% | **Done.** Submitted by Samyak Shrimali for the original four-person team |
 | Oct 11 | Proposal on TextData | 5% | **Done.** Submitted text: `deliverables/LinuxLens_Final_Proposal_2026-10-11.txt` |
-| **Nov 22** | Progress report added to the TextData proposal post, tag `#progress` | 5% | Must cover: progress so far, remaining tasks, challenges. Draft: `deliverables/LinuxLens_Progress_Report_DRAFT.txt` |
+| Nov 22 | Progress report added to the TextData proposal post, tag `#progress` | 5% | **Done (posted Nov 19).** Posted text: `deliverables/LinuxLens_Progress_Report_DRAFT.txt` |
 | **Dec 10** | Source code + documentation in a repository, link added to TextData | 65% (45% code, 20% docs) | Docs must cover how to *use* the software and how it is *implemented* |
 | **Dec 10** | Tutorial presentation on Illinois Media Space, link added to TextData | 20% | 10% completion and 10% graders testing the software. Then add `#report` to the post |
 
@@ -27,12 +28,13 @@ Full requirement notes: `research/course_requirements.txt`.
 | Oct 22–28 | 1. Package the pilot into `linuxlens/`, CLI, tests | **Done** |
 | Oct 29–Nov 15 | 2. Retrieval tuning on dev: BM25, fusion, BGE-M3 comparison | **Done** |
 | **by Nov 15** | Internal target: work packages below have a first working version, so the progress report has content | |
-| by Nov 22 | 3. Progress report posted on TextData | Draft ready |
-| Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | Open |
+| by Nov 22 | 3. Progress report posted on TextData | **Done** (Nov 19) |
+| Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | **Done** (Nov 12) |
 | Nov 25 | **Freeze all settings** (no more tuning after this) | |
 | Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Open |
+| Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
 | Dec 1–5 | 6. Documentation | Open |
-| Dec 5–9 | 7. Tutorial slides, script, recording, upload | Open |
+| Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Open |
 | Dec 10 | Submit links on TextData, add `#report` | |
 
 ## Open work packages
@@ -67,6 +69,7 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
   `warmup()`.
 - Add a CLI subcommand `linuxlens serve`. Add tests with FastAPI's `TestClient` and the
   fake encoder in `tests/conftest.py`.
+- **Done (Nov 12).** `linuxlens serve`; `./run.sh --service` runs the UI through it.
 
 ### WP4. Streamlit UI, owner: Abuzar Hussain Mohammad
 - `app/streamlit_app.py`: query box, mode selector, and a "compare all three modes" view with
@@ -75,6 +78,8 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - If the query exactly matches a dev query, mark judged-relevant results. Never do this for holdout.
 - One-command start, e.g. `run.sh`. Graders will test this, so it must work from a clean clone
   following the README.
+- **Done (Nov 12).** `./run.sh` sets up everything and starts the UI. Known issue: result excerpts
+  still show the raw "Possible Duplicate: …" notice; fix before recording the tutorial.
 
 ### WP5. Failure analysis (dev now, holdout after freeze), owner: Zixuan Ling
 - Use `results/dev_bm25_tuned.json` (per-query metrics and rankings) to find queries where
@@ -93,13 +98,27 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 README: installation, usage (CLI, service, UI), implementation overview, evaluation results.
 Add `docs/ARCHITECTURE.md`.
 
-### WP8. Tutorial presentation, owner: _unassigned_
+### WP8. Tutorial presentation, owner: one member, chosen after WP9
 Slides plus a recorded demo: install, build the index, search in the UI, compare modes,
-evaluation results. Upload to Illinois Media Space.
+evaluation results. Upload to Illinois Media Space. Everyone reviews the slides and video
+before upload.
 
-### WP9. Clean-machine install test, owner: _unassigned_
-Follow the README on a fresh machine (ideally Linux or Windows, CPU only). Record time and
-problems, then fix the README.
+### WP9. Clean-machine install test, owner: **everyone** (all three members), by Dec 3
+Graders will install and run the software, so it must work on every member's computer, not
+just the developer's. Each member, on their own machine:
+
+1. Clone the repository into a new folder (do not reuse an existing `.venv`, `data/` or
+   `indexes/`).
+2. Follow the README *Quick start* exactly, then run `./run.sh` (Windows: Git Bash or WSL)
+   and try a few searches in every mode, including **Compare all three**.
+3. Run `./run.sh --service` once, and `python -m pytest`.
+4. Add a row below, and fix the README or open an issue for anything that did not work.
+
+| Member | OS | Python | CPU / GPU | First-run time (install + index) | run.sh | --service | pytest | Problems |
+|---|---|---|---|---|---|---|---|---|
+| Qiqian Fu | | | | | | | | |
+| Abuzar Hussain Mohammad | | | | | | | | |
+| Zixuan Ling | | | | | | | | |
 
 ## Decisions so far (and why)
 
