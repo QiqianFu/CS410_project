@@ -116,7 +116,7 @@ just the developer's. Each member, on their own machine:
 
 | Member | OS | Python | CPU / GPU | First-run time (install + index) | run.sh | --service | pytest | Problems |
 |---|---|---|---|---|---|---|---|---|
-| Qiqian Fu | | | | | | | | |
+| Qiqian Fu | macOS 26.6 (Apple M1 Max) | 3.12.9 (Miniconda) | CPU + Apple MPS | 3 min 40 s on Nov 27 (install 50 s, mostly from the local pip cache; data 15 s; index 2 min 15 s incl. model download). Second run starts in 7 s | Pass: all modes, Compare all three, dev-query ✅ marks, results slider | Pass: UI searches go through the service; service stops when the UI exits; `/docs` works; bad input returns 422 | 66 passed | Dev metrics identical to `results/dev_fusion_tuned.json`. Cosmetic: excerpts show the raw "Possible Duplicate" notice (known); a harmless "leaked semaphore" warning when the service shuts down |
 | Abuzar Hussain Mohammad | | | | | | | | |
 | Zixuan Ling | | | | | | | | |
 
