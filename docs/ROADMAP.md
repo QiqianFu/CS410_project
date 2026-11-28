@@ -30,12 +30,30 @@ Full requirement notes: `research/course_requirements.txt`.
 | **by Nov 15** | Internal target: work packages below have a first working version, so the progress report has content | |
 | by Nov 22 | 3. Progress report posted on TextData | **Done** (Nov 19) |
 | Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | **Done** (Nov 12) |
-| Nov 25 | **Freeze all settings** (no more tuning after this) | |
+| Nov 25 | **Freeze all settings** (no more tuning after this) | **Done** (Nov 27, tag `freeze`) |
 | Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Open |
 | Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
 | Dec 1–5 | 6. Documentation | Open |
 | Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Open |
 | Dec 10 | Submit links on TextData, add `#report` | |
+
+## Frozen configuration (Nov 27, 2026)
+
+Settings for the final holdout evaluation, frozen at commit `a7ab3e1` (git tag `freeze`). No
+retrieval code or setting changed after Nov 15. Do not change ranking behaviour after this
+point; display-only changes (e.g. result excerpts) are fine.
+
+| component | setting |
+|---|---|
+| Indexed text | title + body; duplicate notices stripped (264), title-only fallback (87) |
+| BM25 | Snowball stemming, compound splitting, no stopword removal, title ×3, k1 = 2.0, b = 1.0 |
+| Dense | `sentence-transformers/all-MiniLM-L6-v2` @ `1110a243…`, 256 tokens, L2-normalized, exact inner product |
+| Hybrid | RRF, rrf_k = 1, depth 100 per branch, BM25 weight 0.1, dense weight 1.0 |
+
+Check before freezing: a rebuild from this commit reused the stored embeddings (fingerprint
+unchanged), and dev metrics matched `results/dev_fusion_tuned.json` exactly (rankings identical on
+214/214 queries for BM25 and 213/214 for dense and hybrid, where one near-tie at ranks 93–94
+swapped between machines).
 
 ## Open work packages
 
