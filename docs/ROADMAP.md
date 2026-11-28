@@ -31,7 +31,7 @@ Full requirement notes: `research/course_requirements.txt`.
 | by Nov 22 | 3. Progress report posted on TextData | **Done** (Nov 19) |
 | Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | **Done** (Nov 12) |
 | Nov 25 | **Freeze all settings** (no more tuning after this) | **Done** (Nov 27, tag `freeze`) |
-| Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Open |
+| Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis open |
 | Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
 | Dec 1–5 | 6. Documentation | Open |
 | Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Open |
@@ -39,7 +39,8 @@ Full requirement notes: `research/course_requirements.txt`.
 
 ## Frozen configuration (Nov 27, 2026)
 
-Settings for the final holdout evaluation, frozen at commit `a7ab3e1` (git tag `freeze`). No
+Settings for the final holdout evaluation. The code is unchanged since commit `a7ab3e1`; the git
+tag `freeze` marks the commit that records this freeze. No
 retrieval code or setting changed after Nov 15. Do not change ranking behaviour after this
 point; display-only changes (e.g. result excerpts) are fine.
 
@@ -111,6 +112,10 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 ### WP6. Holdout evaluation, owner: coordinator, after Nov 25 freeze
 `linuxlens evaluate --split holdout --allow-holdout --output results/holdout_final.json`, run
 **once**. Then add paired bootstrap CIs (`linuxlens.evaluate.paired_bootstrap`).
+- **Done (Nov 27).** Run once at tag `freeze`. Holdout nDCG@10: BM25 0.243, dense 0.369, hybrid
+  0.371. Dense beats BM25 by +0.126 [+0.105, +0.148]; hybrid vs dense +0.002 [+0.000, +0.004], no
+  practical difference. See `research/Holdout_Results.md`, `results/holdout_final.json` and
+  `results/holdout_bootstrap.json`. WP5 holdout part can now run on `results/holdout_final.json`.
 
 ### WP7. Documentation, owner: everyone for their module
 README: installation, usage (CLI, service, UI), implementation overview, evaluation results.
