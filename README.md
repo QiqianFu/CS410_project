@@ -34,7 +34,7 @@ Dense embeddings are only re-encoded when the model settings or indexed text cha
 
 **Windows (Command Prompt)**
 
-```bat
+```bash
 py -3 -m venv .venv
 .venv\Scripts\activate.bat
 pip install -r requirements.txt
