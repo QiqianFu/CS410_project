@@ -18,3 +18,4 @@ session: date, member, hours, what you did, and the link (commit, PR or file).
 | Nov 15 | Zixuan Ling | 4 | WP5 (dev): failure analysis script, word-overlap and length breakdown, reason labels for 75 failed queries, relevance check of 150 top-3 results | `scripts/analyze_failures.py`, `research/Failure_Analysis.md` |
 | Nov 27 | Qiqian Fu | | WP9: clean install test on macOS (fresh clone, run.sh, --service, CLI, pytest) | `docs/ROADMAP.md` WP9 table |
 | Nov 27 | Qiqian Fu | | Froze settings (tag `freeze`); WP6 single holdout evaluation, paired bootstrap, write-up | `research/Holdout_Results.md`, `scripts/compare_modes.py` |
+| Dec 3 | Abuzar Hussain Mohammad | 2 | WP9: clean install test on windows (fresh clone, run.sh, --service, CLI, pytest) | `docs/ROADMAP.md` WP9 table |
