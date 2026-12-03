@@ -17,6 +17,8 @@ retrieval modes on the same corpus:
 
 ## Quick start
 
+**macOS / Linux**
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -30,8 +32,22 @@ python3 -m venv .venv
 Indexes are written to `indexes/` (override with `--index-dir` or `LINUXLENS_INDEX_DIR`).
 Dense embeddings are only re-encoded when the model settings or indexed text change.
 
-On Windows, replace `.venv/bin/` with `.venv\Scripts\` (e.g. `.venv\Scripts\linuxlens.exe`), or run
-`python -m linuxlens ...` inside an activated venv.
+**Windows (Command Prompt)**
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+pip install -e .
+linuxlens download
+linuxlens build-index                 # slower on CPU than on Apple MPS
+linuxlens search "how to mount a usb drive" --mode all -k 5
+linuxlens evaluate --split dev
+```
+
+Activation lasts only for the current terminal, so activate again in any new one. In PowerShell the activate line is
+`.venv\Scripts\Activate.ps1`, and in Git Bash it is `source .venv/Scripts/activate`. If `linuxlens`
+is not recognized, run `python -m linuxlens ...` instead.
 
 ## Web UI and search service
 
