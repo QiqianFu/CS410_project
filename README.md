@@ -39,8 +39,8 @@ py -3 -m venv .venv
 .venv\Scripts\activate.bat
 pip install -r requirements.txt
 pip install -e .
-linuxlens download
-linuxlens build-index                 # slower on CPU than on Apple MPS
+linuxlens download                    # pinned BEIR files from Hugging Face (~26 MB)
+linuxlens build-index                 # BM25 + dense embeddings (slower on CPU than on Apple MPS)
 linuxlens search "how to mount a usb drive" --mode all -k 5
 linuxlens evaluate --split dev
 ```
