@@ -7,7 +7,10 @@ then run this through `demo.sh`. The window waits on a "ready" page; press Space
 Usage: demo.sh [ui|service|all] [--ui URL] [--api URL] [--delay SECONDS]
 """
 import argparse
+import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -116,6 +119,24 @@ def clip_service(page, api_url: str, tl: Timeline, offset: float = 0.0, shots=No
     tl.at(offset + 83)
 
 
+def check_running(clip: str, ui_url: str, api_url: str) -> None:
+    """Stop with a clear message if the software the demo drives is not running."""
+    targets = []
+    if clip in ("ui", "all"):
+        targets.append(("web UI", ui_url))
+    if clip in ("service", "all"):
+        targets.append(("search service", f"{api_url}/health"))
+    down = []
+    for name, url in targets:
+        try:
+            urllib.request.urlopen(url, timeout=5)
+        except (urllib.error.URLError, OSError):
+            down.append(f"{name} ({url})")
+    if down:
+        sys.exit("Cannot reach the " + " and the ".join(down) + ".\n"
+                 "Start LinuxLens first in another terminal and leave it running:  ./run.sh --service")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("clip", nargs="?", default="all", choices=["ui", "service", "all"])
@@ -131,6 +152,7 @@ def main() -> None:
         Path(args.shots).mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(Path(args.shots) / f"{name}.png"))
 
+    check_running(args.clip, args.ui, args.api)
     with sync_playwright() as p:
         browser = p.chromium.launch(
             channel="chrome", headless=args.headless,
