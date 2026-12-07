@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: December 7, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Last updated: December 7, 2026 (repository made public). Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -32,8 +32,8 @@ same grade. Log your work in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 | Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis open |
 | Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
 | Dec 1–5 | 6. Documentation | **Done** (Dec 7); team review welcome |
-| Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Open |
-| Dec 10 | Submit links on TextData, add `#report` | |
+| Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Screen recording done (Dec 7); narration and upload open |
+| Dec 10 | Submit links on TextData, add `#report` | Repository public since Dec 7: https://github.com/QiqianFu/CS410_project. Links and `#report` open |
 
 ## Frozen configuration (Nov 27, 2026)
 
