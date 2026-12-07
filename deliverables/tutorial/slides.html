@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinuxLens tutorial</title>
+<style>
+  :root {
+    --bg: #f6f4ee; --ink: #1c2330; --muted: #5d6675; --line: #d9d4c7;
+    --accent: #c8502f; --bm25: #2f6f9f; --dense: #2e7d5b; --hybrid: #8a5aa8;
+    --card: #ffffff; --term: #17202b; --term-ink: #dbe4ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #11161d; overflow: hidden; }
+  body { font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); }
+  /* A fixed 1280x720 stage, scaled to fit the window. */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+           transform-origin: center center; background: var(--bg); overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 56px 72px 48px; display: none; flex-direction: column; }
+  .slide.on { display: flex; }
+  .kicker { font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 46px; line-height: 1.12; margin: 10px 0 26px; font-weight: 700; letter-spacing: -.01em; }
+  p, li { font-size: 25px; line-height: 1.42; margin: 0; }
+  .muted { color: var(--muted); }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between;
+          font-size: 15px; color: var(--muted); }
+  code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  .row { display: flex; gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; flex: 1; }
+  .card h3 { margin: 0 0 8px; font-size: 26px; }
+  .card p { font-size: 21px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+         padding: 4px 10px; border-radius: 999px; color: #fff; margin-bottom: 12px; }
+  .b { background: var(--bm25); } .d { background: var(--dense); } .h { background: var(--hybrid); }
+
+  /* title */
+  #s1 { justify-content: center; }
+  #s1 h1 { font-size: 92px; margin: 6px 0 10px; }
+  #s1 .sub { font-size: 34px; color: var(--muted); margin-bottom: 44px; }
+  #s1 .team { font-size: 24px; line-height: 1.6; }
+  #s1 .bar { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin-bottom: 30px; }
+
+  /* architecture */
+  .flow { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1.15fr 44px 1.25fr; align-items: center; margin-top: 6px; }
+  .box { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 16px 14px; text-align: center;
+         font-size: 21px; font-weight: 600; line-height: 1.25; }
+  .box small { display: block; font-weight: 400; font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .arrow { text-align: center; font-size: 30px; color: var(--muted); }
+  .engine { background: var(--ink); color: #fff; border-color: var(--ink); padding: 26px 14px; }
+  .engine small { color: #c2cad6; }
+  .note { margin-top: 26px; font-size: 23px; padding: 16px 22px; border-left: 6px solid var(--accent); background: #fff; border-radius: 0 10px 10px 0; }
+
+  /* install */
+  .term { background: var(--term); color: var(--term-ink); border-radius: 12px; padding: 18px 22px; font-size: 16.5px;
+          line-height: 1.5; white-space: pre; flex: 1.25; overflow: hidden; }
+  .term .p { color: #7fd1a8; } .term .c { color: #fff; font-weight: 600; } .term .dim { color: #8493a6; }
+  .steps { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .steps .cmd { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15.5px; line-height: 1.6; white-space: nowrap; }
+  .times { display: flex; gap: 14px; margin-top: 4px; }
+  .time { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .time b { display: block; font-size: 30px; } .time span { font-size: 16px; color: var(--muted); }
+
+  /* leak */
+  .quote { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: 21px; line-height: 1.45; }
+  .quote mark { background: #fbe3a6; padding: 1px 4px; border-radius: 4px; }
+  .big { display: flex; gap: 22px; margin: 22px 0; }
+  .big div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .big b { font-size: 46px; display: block; line-height: 1.1; } .big span { font-size: 18px; color: var(--muted); }
+
+  /* results */
+  table { border-collapse: collapse; width: 100%; font-size: 24px; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 13px 18px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 17px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: #fbfaf6; }
+  tr:last-child td { border-bottom: 0; }
+  td.best { font-weight: 700; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; }
+  .take { display: flex; gap: 18px; margin-top: 20px; }
+  .take div { flex: 1; font-size: 20px; line-height: 1.38; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .take b { display: block; font-size: 21px; margin-bottom: 4px; }
+
+  /* wrap-up */
+  .list { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .list .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; font-size: 23px; display: flex; gap: 16px; align-items: baseline; }
+  .list .item b { min-width: 190px; }
+  .thanks { margin-top: 26px; font-size: 34px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide" id="s1">
+    <div class="bar"></div>
+    <div class="kicker">CS410 Fall 2026 &middot; Course project tutorial</div>
+    <h1>LinuxLens</h1>
+    <div class="sub">Hybrid retrieval for Unix troubleshooting questions</div>
+    <div class="team">Qiqian Fu (qiqianf2) &middot; Abuzar Hussain Mohammad (ahm7) &middot; Zixuan Ling (zling9)</div>
+  </section>
+
+  <section class="slide" id="s2">
+    <div class="kicker">What it does</div>
+    <h1>Find the existing question that matches your problem</h1>
+    <p class="muted" style="margin-bottom:24px">47,382 questions from Unix &amp; Linux Stack Exchange (BEIR CQADupStack Unix). Three retrieval modes over the same corpus:</p>
+    <div class="row">
+      <div class="card"><span class="tag b">bm25</span><h3>Keyword search</h3><p>Okapi BM25 with stemming and title weighting. Exact commands and error messages.</p></div>
+      <div class="card"><span class="tag d">dense</span><h3>Semantic search</h3><p>MiniLM sentence embeddings. Same problem, different words.</p></div>
+      <div class="card"><span class="tag h">hybrid</span><h3>Fusion</h3><p>Reciprocal rank fusion of the two ranked lists.</p></div>
+    </div>
+    <div class="foot"><span>LinuxLens</span><span>2 / 7</span></div>
+  </section>
+
+  <section class="slide" id="s3">
+    <div class="kicker">How it works</div>
+    <h1>One search engine behind every interface</h1>
+    <div class="flow">
+      <div class="box">BEIR data<small>corpus, queries, labels<br>pinned revisions</small></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box">Clean text<small>strip duplicate notices,<br>URLs and HTML</small></div>
+      <div class="arrow">&rarr;</div>
+      <div class="stack">
+        <div class="box" style="border-color:var(--bm25)">BM25 index<small>sparse weight matrix</small></div>
+        <div class="box" style="border-color:var(--dense)">Dense index<small>47,382 &times; 384 embeddings</small></div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="stack">
+        <div class="box engine">SearchEngine<small>bm25 &middot; dense &middot; hybrid</small></div>
+        <div class="box" style="font-size:18px; font-weight:500">Command line &middot; HTTP service<br>Web interface &middot; Evaluation</div>
+      </div>
+    </div>
+    <div class="note">The ranking you see in the interface is exactly the ranking we evaluated.</div>
+    <div class="foot"><span>LinuxLens</span><span>3 / 7</span></div>
+  </section>
+
+  <section class="slide" id="s4">
+    <div class="kicker">Install and run</div>
+    <h1>One command: <code>./run.sh</code></h1>
+    <div class="row" style="flex:1; min-height:0">
+      <div class="steps">
+        <div class="cmd mono">git clone https://github.com/QiqianFu/CS410_project.git<br>cd CS410_project<br>./run.sh</div>
+        <p style="font-size:20px" class="muted">Creates a virtual environment, installs dependencies, downloads the data, builds the indexes and starts the web interface.</p>
+        <div class="times">
+          <div class="time"><b>~4 min</b><span>first run, Apple M1 Max (GPU)</span></div>
+          <div class="time"><b>~50 min</b><span>first run, CPU-only laptop</span></div>
+          <div class="time"><b>seconds</b><span>every later run</span></div>
+        </div>
+        <p style="font-size:18px" class="muted">Needs Python 3.10+, about 2 GB of disk, internet on the first run. Windows: Git Bash or WSL.</p>
+      </div>
+<div class="term mono"><span class="p">$</span> <span class="c">./run.sh</span>
+Installing dependencies...
+Successfully installed ... linuxlens-0.1.0
+Downloading data...
+Converted corpus and queries to data/processed
+Building indexes (a few minutes on first run)...
+BM25 index: 165,644 terms in 3.7s
+Encoding 47,382 documents with
+  sentence-transformers/all-MiniLM-L6-v2
+Dense index: (47382, 384) in 126.4s
+Index written to indexes
+
+  You can now view your Streamlit app in your browser.
+  Local URL: http://localhost:8501
+<span class="dim"># clean install on macOS, output abridged</span></div>
+    </div>
+    <div class="foot"><span>LinuxLens</span><span>4 / 7</span></div>
+  </section>
+
+  <section class="slide" id="s5">
+    <div class="kicker">What we found, part 1</div>
+    <h1>The benchmark leaks its own labels</h1>
+    <div class="quote"><span class="muted">A relevant post begins:</span><br>
+      &gt; <b>Possible Duplicate:</b> &gt; <mark>What does the Broken pipe message mean in an SSH session?</mark> I run a program on server with SSH &hellip;<br>
+      <span class="muted">The query is:</span> <mark>What does the Broken pipe message mean in an SSH session?</mark></div>
+    <div class="big">
+      <div><b>351</b><span>posts start with a duplicate notice</span></div>
+      <div><b>330</b><span>of them are relevant documents</span></div>
+      <div><b>264 + 87</b><span>notice stripped with the body kept, or title-only fallback</span></div>
+    </div>
+    <p style="font-size:23px">We strip the notice before indexing and keep the rest of the post. Our scores are lower than published numbers, and leak-free.</p>
+    <div class="foot"><span>LinuxLens</span><span>5 / 7</span></div>
+  </section>
+
+  <section class="slide" id="s6">
+    <div class="kicker">What we found, part 2</div>
+    <h1>Final results on 858 held-out queries</h1>
+    <table>
+      <tr><th>Mode</th><th>nDCG@10</th><th>MRR@10</th><th>Recall@10</th><th>Recall@100</th><th>p95 latency</th></tr>
+      <tr><td><span class="dot" style="background:var(--bm25)"></span>BM25</td><td>0.243</td><td>0.234</td><td>0.325</td><td>0.523</td><td class="best">0.9 ms</td></tr>
+      <tr><td><span class="dot" style="background:var(--dense)"></span>Dense (MiniLM)</td><td>0.369</td><td>0.351</td><td>0.501</td><td class="best">0.783</td><td>13.0 ms</td></tr>
+      <tr><td><span class="dot" style="background:var(--hybrid)"></span>Hybrid (tuned RRF)</td><td class="best">0.371</td><td class="best">0.352</td><td class="best">0.506</td><td class="best">0.783</td><td>13.8 ms</td></tr>
+    </table>
+    <div class="take">
+      <div><b>Dense clearly beats BM25</b>+0.126 nDCG@10, 95% interval [+0.105, +0.148].</div>
+      <div><b>Hybrid &asymp; dense</b>+0.002 nDCG@10. Fusion does not help much on this task.</div>
+      <div><b>BM25 still has a place</b>Over ten times faster, and better on 92 queries.</div>
+    </div>
+    <p class="muted" style="font-size:18px; margin-top:16px">All settings tuned on 214 development queries, then frozen. The held-out set was scored once.</p>
+    <div class="foot"><span>LinuxLens</span><span>6 / 7</span></div>
+  </section>
+
+  <section class="slide" id="s7">
+    <div class="kicker">Try it yourself</div>
+    <h1>Everything is in the repository</h1>
+    <div class="list">
+      <div class="item"><b>Run it</b><span class="mono">./run.sh</span><span class="muted">then open http://localhost:8501</span></div>
+      <div class="item"><b>Usage guide</b><span class="mono">README.md</span><span class="muted">install, command line, service, web interface</span></div>
+      <div class="item"><b>Implementation</b><span class="mono">docs/ARCHITECTURE.md</span><span class="muted">data, modules, evaluation, results</span></div>
+      <div class="item"><b>Tests</b><span class="mono">python -m pytest</span><span class="muted">runs in seconds, no downloads</span></div>
+      <div class="item"><b>Repository</b><span class="mono">github.com/QiqianFu/CS410_project</span></div>
+    </div>
+    <div class="thanks">Thank you for watching.</div>
+    <div class="foot"><span>LinuxLens</span><span>7 / 7</span></div>
+  </section>
+
+</div>
+<script>
+  // Arrow keys / space / click move between slides; the slide number is kept in the URL hash.
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  let current = 0;
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('on', n === current));
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(current + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(current - 1);
+  });
+  addEventListener('click', () => show(current + 1));
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1));
+  addEventListener('resize', fit);
+  fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
