@@ -27,3 +27,6 @@ deliverables/LinuxLens_Submission_Proposal.*
 deliverables/LinuxLens_TextData_Proposal.txt
 scripts/build_documents.py
 scripts/update_submission.py
+
+# Helper environment for the tutorial demo script
+deliverables/tutorial/.demo-venv/

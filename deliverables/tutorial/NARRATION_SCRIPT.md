@@ -9,10 +9,25 @@ next screen change.
 Materials: a terminal in the repository folder, the web UI and search service started with
 `./run.sh --service`, and `slides.html` in this folder (slide 6 is the results page).
 
+Clips 2 and 3 are performed by a script, so the timing is the same on every take:
+
+```bash
+deliverables/tutorial/demo.sh            # clips 2 and 3 in one take (3 min 18 s)
+deliverables/tutorial/demo.sh ui         # clip 2 only
+deliverables/tutorial/demo.sh service    # clip 3 only
+```
+
+A Chrome window opens on a dark "ready" page. Start the screen recording, click the page and
+press Space; time 0:00 is when the ready page is replaced. In a single take, clip 3 starts at
+1:55, so add 1:55 to its times. The script needs Google Chrome and sets up its own small
+helper environment (`.demo-venv`) on first use.
+
 ## Clip 1: start the software in a terminal (about 45 s, not timed)
 
 Record a terminal window in the repository folder. Speak the first paragraph, type the
-command, and speak the second paragraph while it starts.
+command, and speak the second paragraph while it starts. To keep the terminal output short and
+stop a browser tab from opening by itself, run `export STREAMLIT_SERVER_HEADLESS=true` in that
+terminal before recording.
 
 | Step | On screen | Narration |
 |---|---|---|

@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ready</title>
+<title>LinuxLens demo</title>
 <style>
   html, body { margin: 0; height: 100%; background: #11161d; color: #8493a6;
-               font: 20px "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; }
+               font: 22px "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; }
   body { display: flex; align-items: center; justify-content: center; }
 </style>
 </head>
-<body>Ready. Recording starts when this screen changes.</body>
+<body>
+<div id="msg">Ready. Click here, then press Space to start.</div>
+<script>
+  if (location.hash === '#done') document.getElementById('msg').textContent = 'Done.';
+</script>
+</body>
 </html>
