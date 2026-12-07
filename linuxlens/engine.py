@@ -13,7 +13,7 @@ from . import config, data
 from .bm25 import BM25Index
 from .config import BM25Config, DenseConfig, HybridConfig
 from .dense import DenseIndex, Encoder, fingerprint
-from .preprocess import normalize_title, search_text, snippet
+from .preprocess import display_body, normalize_title, search_text, snippet
 from .ranking import reciprocal_rank_fusion, fuse, top_k
 
 
@@ -45,6 +45,7 @@ class SearchEngine:
         self.doc_ids = doc_ids
         self.titles = titles
         self.bodies = bodies
+        self._known_titles = {normalize_title(t) for t in titles}  # for display only
         self.bm25 = bm25
         self.dense = dense
         self.hybrid = hybrid or HybridConfig()
@@ -159,7 +160,7 @@ class SearchEngine:
                 rank=r,
                 doc_id=str(self.doc_ids[i]),
                 title=self.titles[i],
-                snippet=snippet(self.bodies[i]),
+                snippet=snippet(display_body(self.bodies[i], self._known_titles)),
                 score=float(s),
                 url=config.SOURCE_URL.format(doc_id=self.doc_ids[i]),
             )

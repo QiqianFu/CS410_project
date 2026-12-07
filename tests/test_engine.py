@@ -65,3 +65,9 @@ def test_holdout_locked(engine):
 
     with pytest.raises(PermissionError):
         evaluate(engine, "holdout")
+
+
+def test_snippet_hides_duplicate_notice(engine):
+    resp = engine.search("old question", "bm25", 5)
+    doc4 = next(r for r in resp.results if r.doc_id == "4")
+    assert doc4.snippet == "Thanks."

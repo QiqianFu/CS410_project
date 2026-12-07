@@ -70,6 +70,22 @@ def search_text(doc: dict, known_titles: set[str] | None = None) -> tuple[str, s
     return (doc.get("title", "") + "\n" + strip_html(body)).strip(), status
 
 
+def display_body(body: str, known_titles: set[str]) -> str:
+    """Post body for display, without a leading "Possible Duplicate" notice.
+
+    Display only: indexing uses `search_text`. When a quoted title cannot be matched, just
+    the notice header and quote markers are removed, so no post text is hidden.
+    """
+    if not _NOTICE_HEAD.search(body):
+        return body
+    stripped = strip_duplicate_notice(body, known_titles)
+    if stripped is not None:
+        return stripped
+    text = _SPACE.sub(" ", body)
+    head = _NOTICE_HEAD.search(text)
+    return (text[:head.start()] + " " + text[head.end():].lstrip(" >")).strip()
+
+
 def snippet(text: str, limit: int = 300) -> str:
     """Single-line excerpt of a document body for display."""
     flat = _SPACE.sub(" ", strip_html(text)).strip()

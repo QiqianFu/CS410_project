@@ -1,4 +1,4 @@
-from linuxlens.preprocess import (CLEAN, STRIPPED, TITLE_ONLY, Tokenizer, normalize_title, search_text,
+from linuxlens.preprocess import (CLEAN, STRIPPED, TITLE_ONLY, Tokenizer, display_body, normalize_title, search_text,
                                   snippet, strip_duplicate_notice, strip_html)
 
 
@@ -58,3 +58,14 @@ def test_strip_html_unescapes():
 def test_snippet_truncates_on_word_boundary():
     s = snippet("word " * 200, limit=20)
     assert s.endswith(" …") and len(s) <= 22
+
+
+def test_display_body_strips_notice():
+    assert display_body(NOTICE, KNOWN) == "I ran `rm -rf` by mistake."
+    assert display_body("plain body", KNOWN) == "plain body"
+
+
+def test_display_body_unknown_title_keeps_post_text():
+    shown = display_body(NOTICE, set())
+    assert "Possible Duplicate" not in shown and not shown.startswith(">")
+    assert shown.endswith("I ran `rm -rf` by mistake.")
