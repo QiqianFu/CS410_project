@@ -20,3 +20,4 @@ session: date, member, hours, what you did, and the link (commit, PR or file).
 | Nov 27 | Qiqian Fu | | Froze settings (tag `freeze`); WP6 single holdout evaluation, paired bootstrap, write-up | `research/Holdout_Results.md`, `scripts/compare_modes.py` |
 | Dec 3 | Abuzar Hussain Mohammad | 3 | WP9: clean install test on windows (fresh clone, run.sh, --service, CLI, pytest) | `docs/ROADMAP.md` WP9 table |
 | Dec 3 | Abuzar Hussain Mohammad | 1 | Update readme.md file to include windows specific documentation | commit "update windows quick start instructions" |
+| Dec 7 | Qiqian Fu | | Cleaned result excerpts (duplicate notices hidden); WP7: implementation document and README results, requirements and first-run guidance | `docs/ARCHITECTURE.md`, `README.md` |

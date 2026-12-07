@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: November 19, 2026. Coordinator: Qiqian Fu (qiqianf2).
+Last updated: December 7, 2026. Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -33,7 +33,7 @@ Full requirement notes: `research/course_requirements.txt`.
 | Nov 25 | **Freeze all settings** (no more tuning after this) | **Done** (Nov 27, tag `freeze`) |
 | Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis open |
 | Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
-| Dec 1–5 | 6. Documentation | Open |
+| Dec 1–5 | 6. Documentation | **Done** (Dec 7); team review welcome |
 | Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Open |
 | Dec 10 | Submit links on TextData, add `#report` | |
 
@@ -97,8 +97,8 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - If the query exactly matches a dev query, mark judged-relevant results. Never do this for holdout.
 - One-command start, e.g. `run.sh`. Graders will test this, so it must work from a clean clone
   following the README.
-- **Done (Nov 12).** `./run.sh` sets up everything and starts the UI. Known issue: result excerpts
-  still show the raw "Possible Duplicate: …" notice; fix before recording the tutorial.
+- **Done (Nov 12).** `./run.sh` sets up everything and starts the UI. Result excerpts no longer show
+  the raw "Possible Duplicate: …" notice (display-only fix, Dec 7).
 
 ### WP5. Failure analysis (dev now, holdout after freeze), owner: Zixuan Ling
 - Use `results/dev_bm25_tuned.json` (per-query metrics and rankings) to find queries where
@@ -120,6 +120,9 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 ### WP7. Documentation, owner: everyone for their module
 README: installation, usage (CLI, service, UI), implementation overview, evaluation results.
 Add `docs/ARCHITECTURE.md`.
+- **Done (Dec 7).** `README.md` is the usage guide (requirements, first-run times, commands,
+  results); `docs/ARCHITECTURE.md` is the implementation document. Please read the parts about
+  your own module and fix anything inaccurate.
 
 ### WP8. Tutorial presentation, owner: one member, chosen after WP9
 Slides plus a recorded demo: install, build the index, search in the UI, compare modes,
