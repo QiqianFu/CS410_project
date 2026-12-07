@@ -227,12 +227,12 @@ tests/            pytest tests (synthetic corpus and fake encoder, no data or mo
 data/             manifest.json (source URLs, revisions, checksums) and splits/ (fixed dev/holdout query ids and qrels)
 results/          evaluation reports (`linuxlens evaluate --output`), tuning grids, holdout results and bootstrap
 research/         experiment notes: data audit, leakage and BM25 tuning, fusion tuning, BGE-M3 comparison,
-                  failure analysis, holdout results, proposal-stage notes
+                  failure analysis, holdout results
 docs/             ARCHITECTURE.md (implementation), ROADMAP.md (plan, decisions, frozen configuration),
                   CONTRIBUTIONS.md (contribution log)
 scripts/          data audit, dev tuning, run comparison (bootstrap), failure analysis and pilot scripts
 experiments/      October pilot records (reproduced exactly by the package)
-deliverables/     submitted proposal text, progress report, design notes
+deliverables/     submitted proposal text, progress report, tutorial slides, script and demo
 requirements.txt  pinned versions used for the recorded runs; pyproject.toml defines the package
 CONTRIBUTING.md   workflow and rules for team members
 .streamlit/       Streamlit configuration

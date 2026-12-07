@@ -853,7 +853,6 @@ Beyond unit tests, two end-to-end checks are recorded in `docs/ROADMAP.md`:
 | [`research/BGE_Full_Corpus.md`](../research/BGE_Full_Corpus.md) | BGE-M3 against MiniLM, Ollama backend check |
 | [`research/Failure_Analysis.md`](../research/Failure_Analysis.md) | Outcome counts, factors, labelled failures, relevance check |
 | [`research/Holdout_Results.md`](../research/Holdout_Results.md) | Final holdout results and bootstrap intervals |
-| [`research/PROPOSAL_STAGE_NOTES.md`](../research/PROPOSAL_STAGE_NOTES.md) | Proposal-stage notes and the October pilot |
 | [`docs/ROADMAP.md`](ROADMAP.md) | Plan, decisions, frozen configuration, install-test records |
 | [`docs/CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | Contribution log |
 | `results/*.json` | Machine-readable reports behind every number in this document |

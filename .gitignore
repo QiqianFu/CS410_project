@@ -25,6 +25,9 @@ deliverables/*.png
 deliverables/LinuxLens_Research_Report_CN.*
 deliverables/LinuxLens_Submission_Proposal.*
 deliverables/LinuxLens_TextData_Proposal.txt
+deliverables/LinuxLens_Research_and_Design_Notes.*
+research/PROPOSAL_STAGE_NOTES.md
+research/course_requirements.txt
 scripts/build_documents.py
 scripts/update_submission.py
 

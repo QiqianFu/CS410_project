@@ -10,7 +10,7 @@ is decided in chat or on a call, write it here.
 
 | Date | Deliverable | Grade weight (of project) | Notes |
 |---|---|---|---|
-| Sep 20 | Project idea pitch on TextData | 5% | **Done.** Submitted by Samyak Shrimali for the original four-person team |
+| Sep 20 | Project idea pitch on TextData | 5% | **Done.** Submitted for the original four-person team |
 | Oct 11 | Proposal on TextData | 5% | **Done.** Submitted text: `deliverables/LinuxLens_Final_Proposal_2026-10-11.txt` |
 | Nov 22 | Progress report added to the TextData proposal post, tag `#progress` | 5% | **Done (posted Nov 19).** Posted text: `deliverables/LinuxLens_Progress_Report_DRAFT.txt` |
 | **Dec 10** | Source code + documentation in a repository, link added to TextData | 65% (45% code, 20% docs) | Docs must cover how to *use* the software and how it is *implemented* |
@@ -18,8 +18,6 @@ is decided in chat or on a call, write it here.
 
 Every member needs at least **20 hours** of quality work for the whole team to receive the
 same grade. Log your work in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
-
-Full requirement notes: `research/course_requirements.txt`.
 
 ## Timeline
 
