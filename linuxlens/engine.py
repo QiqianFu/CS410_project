@@ -41,11 +41,13 @@ class SearchResponse:
 
 class SearchEngine:
     def __init__(self, doc_ids: np.ndarray, titles: list[str], bodies: list[str],
-                 bm25: BM25Index, dense: DenseIndex, hybrid: HybridConfig | None = None):
+                 bm25: BM25Index, dense: DenseIndex, hybrid: HybridConfig | None = None,
+                 query_texts: list[str] | None = None):
         self.doc_ids = doc_ids
         self.titles = titles
         self.bodies = bodies
-        self._known_titles = {normalize_title(t) for t in titles}  # for display only
+        # Question titles a duplicate notice may quote; used only to clean displayed excerpts.
+        self._known_titles = {normalize_title(t) for t in [*titles, *(query_texts or [])]}
         self.bm25 = bm25
         self.dense = dense
         self.hybrid = hybrid or HybridConfig()
@@ -100,20 +102,23 @@ class SearchEngine:
         (directory / "hybrid_config.json").write_text(json.dumps(hybrid_cfg.to_dict(), indent=2))
         (directory / "build_stats.json").write_text(json.dumps(stats, indent=2))
         return cls(np.array(ids), [d["title"] for d in corpus], [d["text"] for d in corpus],
-                   bm25, dense, hybrid_cfg)
+                   bm25, dense, hybrid_cfg, query_texts)
 
     @classmethod
     def load(cls, directory: Path = config.INDEX_DIR, encoder: Encoder | None = None,
              corpus: list[dict] | None = None) -> "SearchEngine":
         if not (directory / "doc_ids.json").exists():
             raise FileNotFoundError(f"No index in {directory}; run `linuxlens build-index` first.")
-        corpus = corpus if corpus is not None else data.load_corpus()
+        query_texts = None
+        if corpus is None:
+            corpus = data.load_corpus()
+            query_texts = list(data.load_queries().values())
         ids = json.loads((directory / "doc_ids.json").read_text())
         if ids != [d["_id"] for d in corpus]:
             raise ValueError("Index document order does not match the corpus; rebuild the index.")
         hybrid = HybridConfig(**json.loads((directory / "hybrid_config.json").read_text()))
         return cls(np.array(ids), [d["title"] for d in corpus], [d["text"] for d in corpus],
-                   BM25Index.load(directory), DenseIndex.load(directory, encoder), hybrid)
+                   BM25Index.load(directory), DenseIndex.load(directory, encoder), hybrid, query_texts)
 
     # ----- querying -----------------------------------------------------
     def warmup(self) -> None:
