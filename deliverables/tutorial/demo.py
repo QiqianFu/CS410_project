@@ -1,10 +1,10 @@
 """Scripted walkthrough of the LinuxLens web UI and search service for the tutorial video.
 
-Opens a browser window and performs the demonstration on a fixed timeline, so the narration in
-NARRATION_SCRIPT.md lines up with the screen. Start the software first (`./run.sh --service`),
+Opens a browser window and performs the demonstration on a fixed timeline, so a narration
+recorded against these timings lines up with the screen. Start the software first (`./run.sh --service`),
 then run this through `demo.sh`. The window waits on a "ready" page; press Space in it to begin.
 
-Usage: demo.sh [ui|service|all] [--ui URL] [--api URL] [--delay SECONDS]
+Usage: demo.sh [intro|ui|service|all|team] [--ui URL] [--api URL] [--delay SECONDS]
 """
 import argparse
 import sys
@@ -13,13 +13,16 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 READY = (HERE / "ready.html").as_uri()
-RESULTS_SLIDE = (HERE / "slides.html").as_uri() + "#6"
+SLIDES = (HERE / "slides.html").as_uri()
+RESULTS_SLIDE = SLIDES + "#6"
 LAYOUT_WIDTH = 1463  # CSS pixels the pages are laid out at; wider windows are zoomed to match
 UI_SECONDS = 115
+INTRO_SECONDS = 42
+TEAM_SECONDS = 55
 
 FIT = "document.documentElement.style.zoom = Math.max(1, innerWidth / %d).toFixed(3)" % LAYOUT_WIDTH
 # Streamlit's developer-facing pop-up is not part of the application.
@@ -119,9 +122,45 @@ def clip_service(page, api_url: str, tl: Timeline, offset: float = 0.0, shots=No
     tl.at(offset + 83)
 
 
+def clip_intro(page, tl: Timeline, shots=None) -> None:
+    """Opening clip: title slide, then the project overview (42 s)."""
+    tl.at(0)
+    page.goto(SLIDES + "#1")
+    tl.at(5); shots and shots(page, "intro_title")
+    tl.at(12)
+    page.goto(SLIDES + "#2")
+    tl.at(20); shots and shots(page, "intro_overview")
+    tl.at(INTRO_SECONDS)
+
+
+def clip_team(page, tl: Timeline, shots=None) -> None:
+    """Closing clip: how the work was divided (55 s)."""
+    tl.at(0)
+    page.goto(SLIDES + "#7")
+    tl.at(10); shots and shots(page, "team")
+    tl.at(TEAM_SECONDS)
+
+
+def wait_for_start(page) -> None:
+    """Block until Space or Enter is pressed on the ready page; survive reloads of that page."""
+    while True:
+        try:
+            page.evaluate("new Promise(done => addEventListener('keydown', "
+                          "e => { if (e.code === 'Space' || e.code === 'Enter') done(); }))")
+            return
+        except PlaywrightError as e:
+            if "Execution context was destroyed" not in str(e):
+                raise
+            page.wait_for_load_state()
+            if not page.url.startswith(READY):
+                page.goto(READY)
+
+
 def check_running(clip: str, ui_url: str, api_url: str) -> None:
     """Stop with a clear message if the software the demo drives is not running."""
     targets = []
+    if clip in ("intro", "team"):
+        return  # slides only
     if clip in ("ui", "all"):
         targets.append(("web UI", ui_url))
     if clip in ("service", "all"):
@@ -139,7 +178,7 @@ def check_running(clip: str, ui_url: str, api_url: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("clip", nargs="?", default="all", choices=["ui", "service", "all"])
+    parser.add_argument("clip", nargs="?", default="all", choices=["intro", "ui", "service", "all", "team"])
     parser.add_argument("--ui", default="http://localhost:8501", help="web UI address")
     parser.add_argument("--api", default="http://localhost:8000", help="search service address")
     parser.add_argument("--delay", type=float, help="start after this many seconds instead of waiting for Space")
@@ -169,11 +208,14 @@ def main() -> None:
             time.sleep(args.delay)
         else:
             print("Browser is on the ready page. Start recording, click the page, then press Space.")
-            page.evaluate("new Promise(done => addEventListener('keydown', "
-                          "e => { if (e.code === 'Space' || e.code === 'Enter') done(); }))")
+            wait_for_start(page)
 
         tl = Timeline(args.speed)
         take = shots if args.shots else None
+        if args.clip == "intro":
+            clip_intro(page, tl, take)
+        if args.clip == "team":
+            clip_team(page, tl, take)
         if args.clip in ("ui", "all"):
             clip_ui(page, args.ui, tl, 0.0, take)
         if args.clip in ("service", "all"):

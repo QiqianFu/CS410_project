@@ -33,3 +33,6 @@ scripts/update_submission.py
 
 # Helper environment for the tutorial demo script
 deliverables/tutorial/.demo-venv/
+
+# Personal narration notes for the tutorial video
+deliverables/tutorial/NARRATION_SCRIPT.md

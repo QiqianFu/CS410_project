@@ -80,6 +80,16 @@
   .take div { flex: 1; font-size: 20px; line-height: 1.38; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
   .take b { display: block; font-size: 21px; margin-bottom: 4px; }
 
+
+  /* team */
+  .people { display: flex; flex-direction: column; gap: 14px; }
+  .person { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: center;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 22px; }
+  .person .who b { display: block; font-size: 24px; }
+  .person .who span { font-size: 17px; color: var(--muted); }
+  .person ul { margin: 0; padding-left: 20px; }
+  .person li { font-size: 19px; line-height: 1.38; }
+
   /* wrap-up */
   .list { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
   .list .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; font-size: 23px; display: flex; gap: 16px; align-items: baseline; }
@@ -107,7 +117,7 @@
       <div class="card"><span class="tag d">dense</span><h3>Semantic search</h3><p>MiniLM sentence embeddings. Same problem, different words.</p></div>
       <div class="card"><span class="tag h">hybrid</span><h3>Fusion</h3><p>Reciprocal rank fusion of the two ranked lists.</p></div>
     </div>
-    <div class="foot"><span>LinuxLens</span><span>2 / 7</span></div>
+    <div class="foot"><span>LinuxLens</span><span>2 / 8</span></div>
   </section>
 
   <section class="slide" id="s3">
@@ -129,7 +139,7 @@
       </div>
     </div>
     <div class="note">The ranking you see in the interface is exactly the ranking we evaluated.</div>
-    <div class="foot"><span>LinuxLens</span><span>3 / 7</span></div>
+    <div class="foot"><span>LinuxLens</span><span>3 / 8</span></div>
   </section>
 
   <section class="slide" id="s4">
@@ -162,7 +172,7 @@ Index written to indexes
   Local URL: http://localhost:8501
 <span class="dim"># clean install on macOS, output abridged</span></div>
     </div>
-    <div class="foot"><span>LinuxLens</span><span>4 / 7</span></div>
+    <div class="foot"><span>LinuxLens</span><span>4 / 8</span></div>
   </section>
 
   <section class="slide" id="s5">
@@ -177,7 +187,7 @@ Index written to indexes
       <div><b>264 + 87</b><span>notice stripped with the body kept, or title-only fallback</span></div>
     </div>
     <p style="font-size:23px">We strip the notice before indexing and keep the rest of the post. Our scores are lower than published numbers, and leak-free.</p>
-    <div class="foot"><span>LinuxLens</span><span>5 / 7</span></div>
+    <div class="foot"><span>LinuxLens</span><span>5 / 8</span></div>
   </section>
 
   <section class="slide" id="s6">
@@ -198,6 +208,27 @@ Index written to indexes
     <div class="foot"><span>LinuxLens</span><span></span></div>
   </section>
 
+  <section class="slide" id="s-team">
+    <div class="kicker">Team</div>
+    <h1>How the work was divided</h1>
+    <div class="people">
+      <div class="person"><div class="who"><b>Qiqian Fu</b><span>qiqianf2 &middot; coordinator</span></div>
+        <ul><li>Data audit, dev/holdout split, core retrieval package (BM25, dense, hybrid, evaluation)</li>
+            <li>Found and fixed the label leak; BM25 tuning; frozen holdout evaluation</li>
+            <li>Implementation document, README, tutorial video</li></ul></div>
+      <div class="person"><div class="who"><b>Abuzar Hussain Mohammad</b><span>ahm7</span></div>
+        <ul><li>HTTP search service (FastAPI) and the <code>linuxlens serve</code> command</li>
+            <li>Streamlit web interface and one-command start with <code>run.sh</code></li>
+            <li>Clean install test and setup guide for Windows</li></ul></div>
+      <div class="person"><div class="who"><b>Zixuan Ling</b><span>zling9</span></div>
+        <ul><li>Score-normalized fusion methods and fusion tuning on dev</li>
+            <li>Ollama encoder and the full-corpus BGE-M3 comparison</li>
+            <li>Failure analysis on dev; Windows encoding fix</li></ul></div>
+    </div>
+    <p class="muted" style="font-size:17px; margin-top:14px">Details and links for each piece of work: <span class="mono">docs/CONTRIBUTIONS.md</span></p>
+    <div class="foot"><span>LinuxLens</span><span>7 / 8</span></div>
+  </section>
+
   <section class="slide" id="s7">
     <div class="kicker">Try it yourself</div>
     <h1>Everything is in the repository</h1>
@@ -209,7 +240,7 @@ Index written to indexes
       <div class="item"><b>Repository</b><span class="mono">github.com/QiqianFu/CS410_project</span></div>
     </div>
     <div class="thanks">Thank you for watching.</div>
-    <div class="foot"><span>LinuxLens</span><span>7 / 7</span></div>
+    <div class="foot"><span>LinuxLens</span><span>8 / 8</span></div>
   </section>
 
 </div>
