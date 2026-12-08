@@ -66,7 +66,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .
 .venv/bin/linuxlens download          # pinned BEIR files from Hugging Face (~26 MB)
-.venv/bin/linuxlens build-index       # BM25 + dense embeddings (~2 min on Apple MPS; much longer on CPU, see below)
+.venv/bin/linuxlens build-index       # BM25 + dense embeddings (~2 min on Apple MPS; much longer on CPU, see above)
 .venv/bin/linuxlens search "how to mount a usb drive" --mode all -k 5
 .venv/bin/linuxlens evaluate --split dev
 ```
