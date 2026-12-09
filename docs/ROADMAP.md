@@ -32,8 +32,8 @@ same grade. Log your work in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 | Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis open |
 | Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
 | Dec 1–5 | 6. Documentation | **Done** (Dec 7); team review welcome |
-| Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | Screen recording done (Dec 7); narration and upload open |
-| Dec 10 | Submit links on TextData, add `#report` | Repository public since Dec 7: https://github.com/QiqianFu/CS410_project. Links and `#report` open |
+| Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | **Done** (Dec 8): https://mediaspace.illinois.edu/media/t/1_hax0cjaw |
+| Dec 10 | Submit links on TextData, add `#report` | Repository public since Dec 7: https://github.com/QiqianFu/CS410_project. Links and `#report` added Dec 8 (**done**) |
 
 ## Frozen configuration (Nov 27, 2026)
 
