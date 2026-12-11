@@ -5,6 +5,8 @@ Hybrid retrieval for Unix troubleshooting questions — CS410 Fall 2026 course p
 LinuxLens searches the 47,382 questions of the BEIR CQADupStack **Unix** subset and compares three
 retrieval modes on the same corpus:
 
+Tutorial video: https://mediaspace.illinois.edu/media/t/1_hax0cjaw 
+
 | Mode | Method |
 |---|---|
 | `bm25` | Okapi BM25 with Snowball stemming and title weighting (tuned on dev) |
