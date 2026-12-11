@@ -1,8 +1,8 @@
 # Failure analysis on dev (November 15, 2026)
 
-Every number here is from the 214 project **development** queries, run with the tuned settings
+Every number in sections 1 to 4 is from the 214 project **development** queries, run with the tuned settings
 (`results/dev_fusion_tuned.json`; equal-weight RRF from `results/dev_bm25_tuned.json`). We did not
-include a holdout query. The holdout portion comes after the freeze. Script:
+include a holdout query there. The holdout check, done after the freeze, is in section 5. Script:
 `scripts/analyze_failures.py` (output `results/failure_analysis_dev.json`).
 
 **TL;DR.** Dense surfaces a relevant post within the top 10 on 126 queries; BM25 does so on 66, and
@@ -93,3 +93,29 @@ were settled by re-reading. A result counts in a column only when both passes pu
 - Command-style queries gain no BM25 benefit.
 - Scores from the labels miss some matches. 5 of 124 unlabeled results in the check ask the same
   question as the query, and 56 more are closely related.
+
+## 5. Holdout check (December 10, 2026)
+
+The scripted parts of sections 1 and 2, rerun on the 858 holdout queries after the freeze
+(`results/holdout_final.json` → `results/failure_analysis_holdout.json`). The reason labels and
+the relevance check were not repeated.
+
+| | dev | holdout |
+|---|---|---|
+| queries | 214 | 858 |
+| both in top 10 / dense only / BM25 only / neither | 53 / 73 / 13 / 75 | 278 / 208 / 40 / 332 |
+| word overlap below 1/3: BM25, dense in top 10 | 2%, 23% | 2%, 22% |
+| word overlap 1/3 to 2/3: BM25, dense in top 10 | 27%, 54% | 25%, 49% |
+| word overlap 2/3 or more: BM25, dense in top 10 | 62%, 83% | 73%, 73% |
+| relevant posts over 256 tokens | 13.5% | 16.7% |
+| dense in top 10: posts over 256 tokens, shorter posts | 33%, 47% | 34%, 44% |
+| title-only relevant posts in top 10: BM25, dense | 1 of 20, 5 of 20 | 10 of 65, 30 of 65 |
+| command-style queries where BM25 is better | 10 of 87 | 37 of 304 |
+| other queries where BM25 is better | 13 of 127 | 55 of 554 |
+| best of BM25 and dense per query, over dense | +0.037 | +0.042 |
+
+The dev findings hold. Low word overlap separates hits from misses, dense finds long posts less
+often than short ones, command-style queries show no BM25 advantage, and the per-query best of the
+two stays close to dense. Two things differ: at high overlap BM25 matches dense on holdout, and
+title-only posts are not harder for dense there (46% in the top 10, against 42% for all relevant
+posts).

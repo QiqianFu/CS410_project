@@ -1,6 +1,6 @@
 # LinuxLens roadmap and project status
 
-Last updated: December 7, 2026 (repository made public). Coordinator: Qiqian Fu (qiqianf2).
+Last updated: December 10, 2026 (WP9 table complete, holdout failure analysis added). Coordinator: Qiqian Fu (qiqianf2).
 Team: Qiqian Fu (qiqianf2), Abuzar Hussain Mohammad (ahm7), Zixuan Ling (zling9).
 
 This file is the single place for the plan, deadlines, decisions and open tasks. If something
@@ -29,8 +29,8 @@ same grade. Log your work in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 | by Nov 22 | 3. Progress report posted on TextData | **Done** (Nov 19) |
 | Nov 13–24 | 4. Search service (FastAPI) and Streamlit UI | **Done** (Nov 12) |
 | Nov 25 | **Freeze all settings** (no more tuning after this) | **Done** (Nov 27, tag `freeze`) |
-| Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis open |
-| Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | Open |
+| Nov 25–30 | 5. Single holdout evaluation, bootstrap CIs, failure analysis | Evaluation **done** (Nov 27); holdout failure analysis **done** (Dec 10) |
+| Nov 20–Dec 3 | **Everyone:** clean install and test on your own machine (WP9) | **Done** (Dec 10) |
 | Dec 1–5 | 6. Documentation | **Done** (Dec 7); team review welcome |
 | Dec 5–9 | 7. Tutorial slides, script, recording, upload (one member records, chosen after WP9) | **Done** (Dec 8): https://mediaspace.illinois.edu/media/t/1_hax0cjaw |
 | Dec 10 | Submit links on TextData, add `#report` | Repository public since Dec 7: https://github.com/QiqianFu/CS410_project. Links and `#report` added Dec 8 (**done**) |
@@ -104,8 +104,10 @@ Equal-weight RRF (nDCG@10 0.322) currently trails dense (0.389).
 - Categories to check: vocabulary mismatch, long posts truncated by the 256-token encoder
   (28% of posts), command/path-heavy queries.
 - Output `research/Failure_Analysis.md` with examples and counts.
-- **Dev part done (Nov 15).** See `research/Failure_Analysis.md`. For the holdout part, rerun
-  `scripts/analyze_failures.py` on the holdout report after the freeze.
+- **Dev part done (Nov 15).** See `research/Failure_Analysis.md`.
+- **Holdout part done (Dec 10).** `scripts/analyze_failures.py` rerun on
+  `results/holdout_final.json` (output `results/failure_analysis_holdout.json`). The dev
+  findings hold; see section 5 of `research/Failure_Analysis.md`.
 
 ### WP6. Holdout evaluation, owner: coordinator, after Nov 25 freeze
 `linuxlens evaluate --split holdout --allow-holdout --output results/holdout_final.json`, run
@@ -142,7 +144,7 @@ just the developer's. Each member, on their own machine:
 |---|---|---|---|---|---|---|---|---|
 | Qiqian Fu | macOS 26.6 (Apple M1 Max) | 3.12.9 (Miniconda) | CPU + Apple MPS | 3 min 40 s on Nov 27 (install 50 s, mostly from the local pip cache; data 15 s; index 2 min 15 s incl. model download). Second run starts in 7 s | Pass: all modes, Compare all three, dev-query ✅ marks, results slider | Pass: UI searches go through the service; service stops when the UI exits; `/docs` works; bad input returns 422 | 66 passed | Dev metrics identical to `results/dev_fusion_tuned.json`. Cosmetic: excerpts show the raw "Possible Duplicate" notice (known); a harmless "leaked semaphore" warning when the service shuts down |
 | Abuzar Hussain Mohammad | Windows 11 Pro (OS build: 26200.9974) | 3.14.0 | CPU | 50 min 25 s (installing requirements, downloading data, building index and searching queries by running run.sh); second run : 10 secs | Pass: all modes, Compare all three, dev-query ✅ marks, results slider | Pass: UI searches go through the service; service stops when the UI exits; `/docs` works; bad input returns 422 | 66 passed | Readme.md needs to be updated with windows equivalent command to create a virtual python environment |
-| Zixuan Ling | | | | | | | | |
+| Zixuan Ling | Windows 11 Pro (OS build: 26300) | 3.12.16 (venv created from a conda Python) | CPU (Intel Core Ultra 9 275HX) | 7 min 34 s on Dec 10 (install 2 min 26 s; data 7 s; index 5 min incl. model download, encoding 293 s) | Pass (Git Bash): all modes, Compare all three, dev-query ✅ marks | Pass: UI works with the service running; service stops when the UI exits; `/docs` works; bad input returns a validation error | 69 passed | README said an NVIDIA GPU is used automatically, but on Windows `pip install -r requirements.txt` installs the CPU-only PyTorch build (`torch 2.14.1+cpu`), so the index is built on CPU; README corrected. Dev metrics identical to `results/dev_fusion_tuned.json`. Cosmetic: Hugging Face symlink warning during the model download |
 
 ## Decisions so far (and why)
 

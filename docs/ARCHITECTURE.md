@@ -756,7 +756,8 @@ dense alone. A larger general-purpose encoder is not automatically better on a s
 ### 7.6 Failure analysis
 
 Source: [`research/Failure_Analysis.md`](../research/Failure_Analysis.md),
-`results/failure_analysis_dev.json`. All numbers are on dev.
+`results/failure_analysis_dev.json`. All numbers are on dev. A rerun of the scripted counts on
+holdout (December 10) is in section 5 of the same file; the main findings hold.
 
 - **Outcomes.** A relevant post is in the top 10 of both BM25 and dense for 53 queries, of dense
   only for 73, of BM25 only for 13, and of neither for 75 (32 of which have none in either
@@ -812,9 +813,9 @@ Beyond unit tests, two end-to-end checks are recorded in `docs/ROADMAP.md`:
 - **Regression against the pilot.** With the pilot settings the package reproduces the October
   pilot results exactly (`results/dev_baseline_pilot_config.json`).
 - **Clean-machine install tests.** Fresh clones were installed and run by following the README on
-  macOS (Apple M1 Max, Python 3.12.9) and on Windows 11 (CPU only, Python 3.14.0): `run.sh`,
-  `run.sh --service`, all modes in the UI, and the test suite all passed. First-run time was
-  3 min 40 s and 50 min 25 s respectively.
+  macOS (Apple M1 Max, Python 3.12.9) and on two Windows 11 laptops (CPU only, Python 3.14.0
+  and 3.12.16): `run.sh`, `run.sh --service`, all modes in the UI, and the test suite all
+  passed. First-run time was 3 min 40 s, 50 min 25 s and 7 min 34 s respectively.
 
 ## 9. Known limitations
 
@@ -828,8 +829,8 @@ Beyond unit tests, two end-to-end checks are recorded in `docs/ROADMAP.md`:
   There is no passage-level indexing.
 - **87 documents are searchable by title only**, because their duplicate notice could not be
   delimited.
-- **Failure analysis covers dev only.** The same analysis was not repeated on the holdout
-  rankings.
+- **Failure analysis is fuller on dev.** The scripted counts were repeated on the holdout
+  rankings; the reason labels and the relevance check were done on dev only.
 - **The bootstrap comparisons are not corrected for multiple testing** (four metrics per pair).
 - **Exact search over in-memory matrices.** This is the right choice for 47,382 documents but
   does not scale to millions; that would need an inverted-index engine and an approximate

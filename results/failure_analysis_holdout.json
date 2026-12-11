@@ -1,0 +1,63 @@
+{
+  "split": "holdout",
+  "n_queries": 858,
+  "report": "results/holdout_final.json",
+  "corpus_share_over_limit": 0.2841374361571905,
+  "outcomes": {
+    "both": 278,
+    "dense_only": 208,
+    "bm25_only": 40,
+    "neither": 332,
+    "neither_none_in_top_100": 123
+  },
+  "best_of_two_nDCG@10": 0.41034517038466345,
+  "dense_nDCG@10": 0.3688054509970724,
+  "overlap": {
+    "below 1/3": {
+      "pairs": 567,
+      "bm25_top10": 12,
+      "dense_top10": 125
+    },
+    "1/3 to 2/3": {
+      "pairs": 538,
+      "bm25_top10": 134,
+      "dense_top10": 265
+    },
+    "2/3 or more": {
+      "pairs": 255,
+      "bm25_top10": 185,
+      "dense_top10": 186
+    }
+  },
+  "length": {
+    "pairs": 1360,
+    "over_limit": 227,
+    "dense_top10_over_limit": 77,
+    "dense_top10_within_limit": 499,
+    "within_limit": 1133,
+    "other_top10_over_limit": null
+  },
+  "title_only": {
+    "pairs": 65,
+    "bm25_top10": 10,
+    "dense_top10": 30
+  },
+  "command_style": {
+    "command-style": {
+      "queries": 304,
+      "bm25_better": 37,
+      "dense_better": 102
+    },
+    "other": {
+      "queries": 554,
+      "bm25_better": 55,
+      "dense_better": 215
+    }
+  },
+  "tuned_fusion_vs_dense": {
+    "up": 21,
+    "down": 14,
+    "up_with_bm25_top10": 21,
+    "down_without_bm25_top10": 11
+  }
+}

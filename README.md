@@ -33,8 +33,10 @@ Contribution log: [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
   embedding model, the data and the indexes.
 - **Internet access on the first run**, to install the packages and to download the dataset
   (~26 MB) and the embedding model from Hugging Face.
-- No GPU is needed. An NVIDIA GPU (CUDA) or Apple Silicon (MPS) is used automatically if present
-  and makes the one-time index build much faster.
+- No GPU is needed. Apple Silicon (MPS) is used automatically. An NVIDIA GPU (CUDA) is used only
+  if the installed PyTorch build supports it: on Windows, `pip install -r requirements.txt`
+  installs the CPU-only build, so the index is built on CPU. A GPU makes the one-time index
+  build much faster.
 - No account, API key or paid service is needed.
 
 ### How long the first run takes
@@ -46,12 +48,13 @@ documents with the embedding model**. This last step is the long one. It happens
 |---|---|---|
 | Apple M1 Max, GPU via MPS | about 4 minutes (3 min 40 s) | start in 7 s |
 | Windows 11 laptop, CPU only | about 50 minutes (50 min 25 s) | start in 10 s |
+| Windows 11 laptop (Intel Core Ultra 9 275HX), CPU only | about 8 minutes (7 min 34 s) | not timed |
 
 These are our measured clean-install times (see the WP9 table in
 [`docs/ROADMAP.md`](docs/ROADMAP.md)). The macOS run installed most packages from a local pip
 cache, so allow a few more minutes for package downloads on a machine without one.
 
-**On a CPU-only machine, expect the index build to take most of an hour. It has not hung.**
+**On a CPU-only machine the index build can take most of an hour. It has not hung.**
 While it runs you will see `Encoding 47,382 documents with sentence-transformers/all-MiniLM-L6-v2`
 followed by a `Batches` progress bar that advances slowly. Let it finish; if you interrupt it,
 run the same command again (the encoding then starts over). When it is done it prints
@@ -131,7 +134,7 @@ Every command accepts `--help`. Use `evaluate` with `--split dev`; the holdout s
 Then open <http://localhost:8501>. The script is safe to re-run: it creates `.venv` if missing,
 installs the requirements, downloads the data, builds the index if `indexes/` is empty, and starts
 the Streamlit app. Requirements: Python 3.10+ on your `PATH` (`python3` or `python`). The first run
-downloads PyTorch and builds the index: about 4 minutes on an Apple M1 Max, about 50 minutes on a
+downloads PyTorch and builds the index: about 4 minutes on an Apple M1 Max, 8 to 50 minutes on a
 CPU-only laptop (see [How long the first run takes](#how-long-the-first-run-takes)). The terminal
 shows `Building indexes ...` and an encoding progress bar during the long step; the browser page
 is not available until it finishes. Later runs start in seconds. Stop the app with Ctrl+C.
